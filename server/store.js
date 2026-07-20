@@ -11,18 +11,18 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(__dirname, "..", ".data");
-const dataFile = path.join(dataDir, "luxx-db.json");
-const bundledLuxxConfigPath = path.join(__dirname, "..", "default-luxx-config.lua");
-const bundledLuxxLoaderPath = path.join(__dirname, "..", "..", "luxx.lua");
+const dataFile = path.join(dataDir, "cider-db.json");
+const bundledCiderConfigPath = path.join(__dirname, "..", "default-cider-config.lua");
+const bundledCiderLoaderPath = path.join(__dirname, "..", "..", "cider.lua");
 const configKeyPattern = /(\['Key'\]\s*=\s*)([^,\r\n]+)(,?)/;
 
 const nowIso = () => new Date().toISOString();
 
-function readBundledLuxxConfig() {
+function readBundledCiderConfig() {
   try {
-    return fs.readFileSync(bundledLuxxConfigPath, "utf8");
+    return fs.readFileSync(bundledCiderConfigPath, "utf8");
   } catch {
-    return `shared.luxxcc = {
+    return `shared.cider = {
   ["Globals"] = {
     ["Key"] = "YOUR-KEY-HERE"
   }
@@ -30,9 +30,9 @@ function readBundledLuxxConfig() {
   }
 }
 
-export function readBundledLuxxLoaderScript() {
+export function readBundledCiderLoaderScript() {
   try {
-    return fs.readFileSync(bundledLuxxLoaderPath, "utf8");
+    return fs.readFileSync(bundledCiderLoaderPath, "utf8");
   } catch {
     return null;
   }
@@ -70,7 +70,7 @@ function createInitialState() {
     key: "adminkey1234",
     note: "Starter registration key",
   });
-  const defaultDashboardLua = readBundledLuxxConfig();
+  const defaultDashboardLua = readBundledCiderConfig();
 
   return {
     meta: {
@@ -79,9 +79,9 @@ function createInitialState() {
       scriptPollingWindowMs: 90000,
     },
     panelDefaults: {
-      dashboardTitle: "LUXX",
+      dashboardTitle: "CIDER",
       dashboardTier: "Custom",
-      dashboardDescription: "Bundled LUXX config synced from luxx.lua.",
+      dashboardDescription: "Bundled CIDER config synced from cider.lua.",
       dashboardLuaContent: defaultDashboardLua,
       updatedAt: nowIso(),
       updatedBy: adminId,
@@ -91,7 +91,7 @@ function createInitialState() {
         id: adminId,
         email: "admin",
         passwordHash: createPasswordHash("adminhelllo1234"),
-        displayName: "Luxx Admin",
+        displayName: "Cider Admin",
         discordUsername: "",
         discordId: "",
         role: "admin",
@@ -115,9 +115,9 @@ function createInitialState() {
       {
         id: randomId(),
         ownerId: adminId,
-        name: "Luxx Default",
+        name: "Cider Default",
         tier: "Custom",
-        description: "Bundled LUXX config synced from luxx.lua.",
+        description: "Bundled CIDER config synced from cider.lua.",
         luaContent: defaultDashboardLua,
         isActive: true,
         visibility: "private",
@@ -145,9 +145,9 @@ function createInitialState() {
 function migrateState(state) {
   let changed = false;
   const adminUser = state.users.find((user) => user.role === "admin");
-  const bundledLuxxConfig = readBundledLuxxConfig();
+  const bundledCiderConfig = readBundledCiderConfig();
 
-  if (adminUser && adminUser.email === "admin@luxx.local") {
+  if (adminUser && adminUser.email === "admin@cider.local") {
     adminUser.email = "admin";
     adminUser.updatedAt = nowIso();
     changed = true;
@@ -187,10 +187,10 @@ function migrateState(state) {
   if (!state.panelDefaults) {
     const adminConfig = state.configs.find((config) => config.ownerId === adminUser?.id) || state.configs[0] || null;
     state.panelDefaults = {
-      dashboardTitle: adminConfig?.name || "Luxx Default",
+      dashboardTitle: adminConfig?.name || "Cider Default",
       dashboardTier: adminConfig?.tier || "Custom",
-      dashboardDescription: adminConfig?.description || "Bundled LUXX config synced from luxx.lua.",
-      dashboardLuaContent: adminConfig?.luaContent || bundledLuxxConfig,
+      dashboardDescription: adminConfig?.description || "Bundled CIDER config synced from cider.lua.",
+      dashboardLuaContent: adminConfig?.luaContent || bundledCiderConfig,
       updatedAt: nowIso(),
       updatedBy: adminUser?.id || "system",
     };
@@ -199,14 +199,14 @@ function migrateState(state) {
 
   if (
     state.panelDefaults?.dashboardTitle === "Hood Customs"
-    || state.panelDefaults?.dashboardLuaContent?.includes('shared.luxx = {')
+    || state.panelDefaults?.dashboardLuaContent?.includes('shared.cider = {')
   ) {
     state.panelDefaults = {
       ...state.panelDefaults,
-      dashboardTitle: "LUXX",
+      dashboardTitle: "CIDER",
       dashboardTier: "Custom",
-      dashboardDescription: "Bundled LUXX config synced from luxx.lua.",
-      dashboardLuaContent: bundledLuxxConfig,
+      dashboardDescription: "Bundled CIDER config synced from cider.lua.",
+      dashboardLuaContent: bundledCiderConfig,
       updatedAt: nowIso(),
       updatedBy: adminUser?.id || state.panelDefaults?.updatedBy || "system",
     };
@@ -218,13 +218,13 @@ function migrateState(state) {
     adminConfig
     && (
       adminConfig.name === "Hood Customs"
-      || adminConfig.luaContent?.includes('shared.luxx = {')
+      || adminConfig.luaContent?.includes('shared.cider = {')
     )
   ) {
-    adminConfig.name = "Luxx Default";
+    adminConfig.name = "Cider Default";
     adminConfig.tier = "Custom";
-    adminConfig.description = "Bundled LUXX config synced from luxx.lua.";
-    adminConfig.luaContent = bundledLuxxConfig;
+    adminConfig.description = "Bundled CIDER config synced from cider.lua.";
+    adminConfig.luaContent = bundledCiderConfig;
     adminConfig.updatedAt = nowIso();
     changed = true;
   }

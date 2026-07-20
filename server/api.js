@@ -16,7 +16,7 @@ import {
   injectLicenseIntoLua,
   publicUser,
   readState,
-  readBundledLuxxLoaderScript,
+  readBundledCiderLoaderScript,
   resolveLicenseKeyValue,
   sanitizeConfig,
   sanitizeLicenseKey,
@@ -24,7 +24,7 @@ import {
   updateState,
 } from "./store.js";
 
-const SESSION_SECRET = process.env.LUXX_SESSION_SECRET || "luxx-dev-session-secret";
+const SESSION_SECRET = process.env.CIDER_SESSION_SECRET || "cider-dev-session-secret";
 const SCRIPT_POLL_WINDOW_MS = 10000;
 
 function json(res, status, payload, headers = {}) {
@@ -71,7 +71,7 @@ async function readBody(req) {
 
 function currentUser(req, state) {
   const cookies = parseCookies(req);
-  const token = cookies.luxx_session;
+  const token = cookies.cider_session;
   const payload = verifySessionToken(SESSION_SECRET, token);
   if (!payload) return null;
   return state.users.find((user) => user.id === payload.userId) || null;
@@ -111,12 +111,12 @@ function buildHomePayload(state, user) {
   const isTrulyConnected = session?.online && (now - lastSeen) <= SCRIPT_POLL_WINDOW_MS;
   
   const loaderTargets = [
-    "https://luxxcc.pages.dev",
+    "https://cider.pages.dev",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://[::1]:5173",
   ];
-  const loaderCommand = `local l="${viewerLicenseKey || "YOUR-LICENSE"}";local u={"${loaderTargets.join('","')}"};for _,b in ipairs(u) do local ok,s=pcall(function() return game:HttpGet(b.."/api/script/loader?license="..l) end) if ok and s and #s>0 then return loadstring(s)() end end error("LUXX local loader unreachable")`;
+  const loaderCommand = `local l="${viewerLicenseKey || "YOUR-LICENSE"}";local u={"${loaderTargets.join('","')}"};for _,b in ipairs(u) do local ok,s=pcall(function() return game:HttpGet(b.."/api/script/loader?license="..l) end) if ok and s and #s>0 then return loadstring(s)() end end error("CIDER local loader unreachable")`;
   return {
     user: publicUser(user, state.licenseKeys),
     home: {
@@ -179,9 +179,9 @@ function cleanupSessions(state) {
   return state;
 }
 
-export function luxxApiPlugin() {
+export function ciderApiPlugin() {
   return {
-    name: "luxx-local-api",
+    name: "cider-local-api",
     configureServer(server) {
       server.middlewares.use("/api", async (req, res) => {
         updateState((state) => cleanupSessions(state));
@@ -813,7 +813,7 @@ export function luxxApiPlugin() {
                   executor: url.searchParams.get("executor"),
                   version: url.searchParams.get("version"),
                 };
-          const licenseKey = String(body.licenseKey || req.headers["x-luxx-license"] || "").trim().toUpperCase();
+          const licenseKey = String(body.licenseKey || req.headers["x-cider-license"] || "").trim().toUpperCase();
           if (!licenseKey) {
             return json(res, 400, { error: "License key is required" });
           }
@@ -857,7 +857,7 @@ export function luxxApiPlugin() {
 
         if (pathname === "/script/disconnect" && req.method === "POST") {
           const body = await readBody(req);
-          const licenseKey = String(body.licenseKey || req.headers["x-luxx-license"] || "").trim().toUpperCase();
+          const licenseKey = String(body.licenseKey || req.headers["x-cider-license"] || "").trim().toUpperCase();
           if (!licenseKey) {
             return json(res, 400, { error: "License key is required" });
           }
@@ -897,7 +897,7 @@ export function luxxApiPlugin() {
             return json(res, 403, { error: "Account is unavailable" });
           }
 
-          const loaderScript = readBundledLuxxLoaderScript();
+          const loaderScript = readBundledCiderLoaderScript();
           if (!loaderScript) {
             return json(res, 500, { error: "Bundled loader script is unavailable" });
           }

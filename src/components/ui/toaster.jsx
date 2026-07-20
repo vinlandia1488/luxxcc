@@ -34,7 +34,7 @@ export function Toaster() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-medium text-[#8ea1ff] hover:underline"
+                  className="text-sm font-medium text-[#c99a4b] hover:underline"
                 >
                   {link.label || link.href}
                 </a>

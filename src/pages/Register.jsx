@@ -5,8 +5,8 @@ import AuthLayout from "@/components/AuthLayout";
 import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 
-const DRAFT_KEY = "luxx_register_draft";
-const DISCORD_REDIRECT_URI = "https://luxxcc.pages.dev/register";
+const DRAFT_KEY = "cider_register_draft";
+const DISCORD_REDIRECT_URI = "https://cider.pages.dev/register";
 
 function loadDraft() {
   try {
@@ -37,7 +37,7 @@ export default function Register() {
     );
   }, [username, password, confirmPassword, licenseKey, discordUsername, discordId]);
 
-  const inputClassName = "luxx-input text-[15px]";
+  const inputClassName = "cider-input text-[15px]";
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -103,11 +103,11 @@ export default function Register() {
   return (
     <AuthLayout
       title="REGISTER"
-      subtitle="LUXX"
+      subtitle="CIDER"
       footer={
         <>
-          <span className="uppercase tracking-[0.18em] text-[#7f90ae]">Member?</span>{" "}
-          <Link to="/login" className="font-semibold text-white transition-colors hover:text-[#c9d0dc]">
+          <span className="uppercase tracking-[0.18em] text-[#8a8a90]">Member?</span>{" "}
+          <Link to="/login" className="font-semibold text-white transition-colors hover:text-[#cfcfd4]">
             Login
           </Link>
         </>
@@ -127,16 +127,16 @@ export default function Register() {
 
         {/* Discord Connect */}
         <div>
-          <label className="mb-2 block text-[12px] font-medium uppercase tracking-[0.12em] text-[#97a3b9]">
+          <label className="mb-2 block text-[12px] font-medium uppercase tracking-[0.12em] text-[#9a9a9f]">
             Discord
           </label>
           {connectingDiscord ? (
-            <div className="luxx-input flex items-center gap-2 text-[#97a3b9]">
+            <div className="cider-input flex items-center gap-2 text-[#9a9a9f]">
               <Loader2 className="h-4 w-4 animate-spin" />
               Connecting to Discord...
             </div>
           ) : discordUsername ? (
-            <div className="luxx-input flex items-center gap-2 text-[#8ab3ff]">
+            <div className="cider-input flex items-center gap-2 text-[#c99a4b]">
               <svg width="16" height="12" viewBox="0 0 71 55" fill="currentColor">
                 <path d="M60.1 4.9A58.5 58.5 0 0045.4.2a.2.2 0 00-.2.1 40.8 40.8 0 00-1.8 3.7 54 54 0 00-16.2 0A37.3 37.3 0 0025.4.3a.2.2 0 00-.2-.1 58.4 58.4 0 00-14.7 4.6.2.2 0 00-.1.1C1.5 18.7-.9 32 .3 45.2v.1a58.7 58.7 0 0017.9 9.1.2.2 0 00.3-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.7 38.7 0 01-5.5-2.7.2.2 0 01-.1-.4l1.1-.9a.2.2 0 01.2 0 41.9 41.9 0 0035.6 0 .2.2 0 01.2 0l1.1.9a.2.2 0 01-.1.4 36.4 36.4 0 01-5.5 2.7.2.2 0 00-.1.3 47.2 47.2 0 003.6 5.9.2.2 0 00.3.1A58.5 58.5 0 0070.7 45.3v-.1C72.1 30.1 68.1 16.9 60.2 5a.2.2 0 00-.1-.1zM23.7 37.1c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1 6.5 3.2 6.4 7.1c0 3.9-2.8 7.1-6.4 7.1zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1 6.5 3.2 6.4 7.1c0 3.9-2.8 7.1-6.4 7.1z" />
               </svg>
@@ -146,7 +146,7 @@ export default function Register() {
             <button
               type="button"
               onClick={handleDiscordConnect}
-              className="flex items-center gap-2 border border-[#4752c4] bg-[#5865F2] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#4752c4]"
+              className="flex items-center gap-2 border border-[#2c2c31] bg-[#131316] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2c2c31]"
             >
               <svg width="16" height="12" viewBox="0 0 71 55" fill="currentColor">
                 <path d="M60.1 4.9A58.5 58.5 0 0045.4.2a.2.2 0 00-.2.1 40.8 40.8 0 00-1.8 3.7 54 54 0 00-16.2 0A37.3 37.3 0 0025.4.3a.2.2 0 00-.2-.1 58.4 58.4 0 00-14.7 4.6.2.2 0 00-.1.1C1.5 18.7-.9 32 .3 45.2v.1a58.7 58.7 0 0017.9 9.1.2.2 0 00.3-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.7 38.7 0 01-5.5-2.7.2.2 0 01-.1-.4l1.1-.9a.2.2 0 01.2 0 41.9 41.9 0 0035.6 0 .2.2 0 01.2 0l1.1.9a.2.2 0 01-.1.4 36.4 36.4 0 01-5.5 2.7.2.2 0 00-.1.3 47.2 47.2 0 003.6 5.9.2.2 0 00.3.1A58.5 58.5 0 0070.7 45.3v-.1C72.1 30.1 68.1 16.9 60.2 5a.2.2 0 00-.1-.1zM23.7 37.1c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1 6.5 3.2 6.4 7.1c0 3.9-2.8 7.1-6.4 7.1zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1 6.5 3.2 6.4 7.1c0 3.9-2.8 7.1-6.4 7.1z" />
@@ -159,7 +159,7 @@ export default function Register() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center border border-[#29436d] bg-[#162238] px-4 py-3 text-[15px] font-black uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1a2840] disabled:opacity-50"
+          className="flex w-full items-center justify-center border border-[#2c2c31] bg-[#131316] px-4 py-3 text-[15px] font-black uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1a1a1e] disabled:opacity-50"
         >
           {loading ? (
             <>
@@ -178,7 +178,7 @@ export default function Register() {
 function Field({ label, type = "text", value, onChange, placeholder, className }) {
   return (
     <div>
-      <label className="mb-2 block text-[12px] font-medium uppercase tracking-[0.12em] text-[#97a3b9]">
+      <label className="mb-2 block text-[12px] font-medium uppercase tracking-[0.12em] text-[#9a9a9f]">
         {label}
       </label>
       <input

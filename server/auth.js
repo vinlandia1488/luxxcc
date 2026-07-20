@@ -62,9 +62,9 @@ export function createSessionPayload(userId) {
 
 export function cookieHeader(token) {
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  return `luxx_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${secure}`;
+  return `cider_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${secure}`;
 }
 
 export function clearCookieHeader() {
-  return "luxx_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0";
+  return "cider_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0";
 }

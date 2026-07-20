@@ -41,7 +41,7 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const licenseKey = user?.licenseKeyString || "LUXX-XXXX-XXXX-XXXX";
+  const licenseKey = user?.licenseKeyString || "CIDER-XXXX-XXXX-XXXX";
 
   const copyText = async (value, message) => {
     await navigator.clipboard.writeText(value);
@@ -66,7 +66,7 @@ export default function HomePage() {
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${(activeConfig.name || "luxx-config").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.lua`;
+    link.download = `${(activeConfig.name || "cider-config").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.lua`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -87,7 +87,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6">
-      <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="luxx-surface">
+      <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="cider-surface">
         <div className="px-6 py-7">
           <h1 className="text-[2rem] font-semibold tracking-[-0.03em] text-white">
             Welcome, {user?.displayName || "operator"}
@@ -97,7 +97,7 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-4xl">
         <ActionTile
-          title="LUXX SCRIPT"
+          title="CIDER SCRIPT"
           primaryAction={{
             label: "Configure Configs",
             onClick: () => navigate("/configs"),
@@ -138,24 +138,24 @@ function ConnectScriptModal({ hasValidGame, status, onRefresh, onClose }) {
       onClick={onClose}
     >
       <motion.div
-        className="luxx-surface relative w-full max-w-2xl overflow-hidden"
+        className="cider-surface relative w-full max-w-2xl overflow-hidden"
         initial={{ opacity: 0, scale: 0.95, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         transition={{ duration: 0.2 }}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(58,107,194,0.16),_transparent_56%)]" />
+
         <button
           onClick={onClose}
-          className="luxx-icon-button absolute right-5 top-5 z-10"
+          className="cider-icon-button absolute right-5 top-5 z-10"
         >
           <X size={16} />
         </button>
         <div className="relative px-8 py-16 text-center sm:px-14 sm:py-20">
           {hasValidGame ? (
             <div className="mx-auto flex h-12 items-center justify-center">
-              <svg className="h-14 w-14 text-[#38c278]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <svg className="h-14 w-14 text-[#c99a4b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -167,17 +167,17 @@ function ConnectScriptModal({ hasValidGame, status, onRefresh, onClose }) {
           </h2>
           <div className="mx-auto mt-6 flex max-w-[440px] items-center gap-4">
             <span className="h-px flex-1 bg-white/[0.07]" />
-            <p className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.32em] text-[#808ba2]">
+            <p className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.32em] text-[#8a8a90]">
               {hasValidGame ? status.gameFound : "Waiting for game"}
             </p>
             <span className="h-px flex-1 bg-white/[0.07]" />
           </div>
-          <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-[#8994ab]">
+          <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-[#9a9a9f]">
             {hasValidGame
               ? `${status?.executor || "Unknown executor"} is online and the web panel is ready.`
-              : "Run the LUXX script in-game with your license key to establish a connection."}
+              : "Run the CIDER script in-game with your license key to establish a connection."}
           </p>
-          <button onClick={onRefresh} className="luxx-button mt-10 px-10">
+          <button onClick={onRefresh} className="cider-button mt-10 px-10">
             Refresh Status
           </button>
         </div>
@@ -199,31 +199,31 @@ function ActionTile({
   onDownload,
 }) {
   return (
-    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="luxx-surface px-6 py-7 sm:px-7">
+    <motion.section initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="cider-surface px-6 py-7 sm:px-7">
       <h2 className="text-[2.15rem] font-black uppercase tracking-[-0.06em] text-white">{title}</h2>
       <div className={`mt-12 grid gap-4 ${secondaryAction ? "sm:grid-cols-2" : ""}`}>
-        <button onClick={primaryAction.onClick} className="luxx-button w-full">
+        <button onClick={primaryAction.onClick} className="cider-button w-full">
           {primaryAction.label}
         </button>
         {secondaryAction ? (
-          <button onClick={secondaryAction.onClick} className="luxx-button w-full">
+          <button onClick={secondaryAction.onClick} className="cider-button w-full">
             {secondaryAction.label}
           </button>
         ) : null}
       </div>
-      <div className="luxx-divider mt-8 pt-7">
+      <div className="cider-divider mt-8 pt-7">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6a7690]">Licensed Key</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6d6d73]">Licensed Key</p>
           <div className="flex gap-2">
-            <button onClick={onToggleKey} className="luxx-icon-button">
+            <button onClick={onToggleKey} className="cider-icon-button">
               {showKey ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
-            <button onClick={onCopyKey} className="luxx-icon-button">
+            <button onClick={onCopyKey} className="cider-icon-button">
               {copied ? <Check size={15} /> : <Copy size={15} />}
             </button>
           </div>
         </div>
-        <div className="mt-4 border border-white/[0.05] bg-[#0a0d15] px-4 py-4 font-mono text-sm tracking-[0.32em] text-[#dbe7ff]">
+        <div className="mt-4 border border-[#26262b] bg-[#080809] px-4 py-4 font-mono text-sm tracking-[0.32em] text-[#e6e6e6]">
           {showKey ? licenseKey : "********"}
         </div>
       </div>
@@ -238,7 +238,7 @@ function SignalBars() {
       {[1, 2, 3, 4].map((_, index) => (
         <motion.span
           key={index}
-          className="w-2 rounded-full bg-[#69b0ff]"
+          className="w-2 bg-[#c99a4b]"
           initial={{ height: 8, opacity: 0.3 }}
           animate={{
             height: [8, 20, 8],

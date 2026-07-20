@@ -116,7 +116,7 @@ export default function AdminPanel() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#8ab3ff]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#c99a4b]" />
       </div>
     );
   }
@@ -130,33 +130,33 @@ export default function AdminPanel() {
 
   return (
     <div className="space-y-5">
-      <section className="luxx-surface px-6 py-6">
+      <section className="cider-surface px-6 py-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#8ebfff]">Admin Panel</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#c99a4b]">Admin Panel</p>
             <h1 className="mt-3 text-3xl font-black uppercase tracking-[0.08em] text-white">Users, license keys, and listings from one place.</h1>
           </div>
-          <div className="flex w-full max-w-xl gap-3 border border-white/[0.06] bg-[#101520] p-3">
+          <div className="flex w-full max-w-xl gap-3 border border-white/[0.06] bg-[#0b0b0d] p-3">
             <input
               value={manualKey}
               onChange={(event) => setManualKey(event.target.value)}
               placeholder="Manual license key"
-              className="luxx-input min-w-0 flex-1"
+              className="cider-input min-w-0 flex-1"
             />
             <input
               value={manualNote}
               onChange={(event) => setManualNote(event.target.value)}
               placeholder="Optional note"
-              className="luxx-input min-w-0 flex-1"
+              className="cider-input min-w-0 flex-1"
             />
-            <button onClick={createKey} className="luxx-button luxx-button-primary">
+            <button onClick={createKey} className="cider-button cider-button-primary">
               Add Key
             </button>
           </div>
         </div>
       </section>
 
-      <div className="flex w-fit gap-2 border border-white/[0.06] bg-[#131925] p-1">
+      <div className="flex w-fit gap-2 border border-white/[0.06] bg-[#0b0b0d] p-1">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -164,7 +164,7 @@ export default function AdminPanel() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] ${
-                activeTab === tab.id ? "bg-[#18243b] text-[#8ebfff]" : "text-[#8190ab]"
+                activeTab === tab.id ? "bg-[#2c2c31] text-[#c99a4b]" : "text-[#8a8a90]"
               }`}
             >
               <Icon size={14} />
@@ -200,7 +200,7 @@ export default function AdminPanel() {
             <DataTable
               headers={["Key", "Status", "Claimed By", "Created", "Copy", "Change Key", "Delete"]}
               rows={overview.licenseKeys.map((key) => [
-                <span key={`${key.id}-preview`} className="font-mono text-[#d7e6ff]">{key.keyPreview}</span>,
+                <span key={`${key.id}-preview`} className="font-mono text-[#dcdce0]">{key.keyPreview}</span>,
                 key.status,
                 key.claimedByUserId || "-",
                 new Date(key.createdAt).toLocaleDateString(),
@@ -210,7 +210,7 @@ export default function AdminPanel() {
                     await navigator.clipboard.writeText(key.keyPreview);
                     toast({ title: "Copied", description: `${key.keyPreview} copied.` });
                   }}
-                  className="inline-flex rounded-md border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#c3d1ea]"
+                  className="inline-flex rounded-none border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#cfcfd4]"
                 >
                   <Copy size={12} />
                 </button>,
@@ -219,14 +219,14 @@ export default function AdminPanel() {
                     value={rotateDrafts[key.id] || ""}
                     onChange={(event) => setRotateDrafts((prev) => ({ ...prev, [key.id]: event.target.value }))}
                     placeholder="New key value"
-                    className="luxx-input w-40"
+                    className="cider-input w-40"
                   />
                   <ActionText onClick={() => rotateKey(key)}>Change</ActionText>
                 </div>,
                 <button
                   key={`${key.id}-delete`}
                   onClick={() => deleteKey(key)}
-                  className="inline-flex rounded-md border border-red-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-red-400"
+                  className="inline-flex rounded-none border border-red-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-red-400"
                 >
                   <Trash2 size={12} />
                 </button>,
@@ -255,12 +255,12 @@ export default function AdminPanel() {
 
         {activeTab === "update-table" && (
           <motion.div key="update-table" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-4">
-            <section className="luxx-surface px-6 py-6">
+            <section className="cider-surface px-6 py-6">
               <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                 <div className="max-w-2xl">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8ebfff]">Update Table</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#c99a4b]">Update Table</p>
                   <h2 className="mt-3 text-2xl font-black uppercase tracking-[0.06em] text-white">Default dashboard table</h2>
-                  <p className="mt-3 text-sm leading-7 text-[#8d9ab4]">
+                  <p className="mt-3 text-sm leading-7 text-[#9a9a9f]">
                     Update the shared Lua table the dashboard falls back to when no active user config is loaded.
                   </p>
                   <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -269,34 +269,34 @@ export default function AdminPanel() {
                     <Field label="Updated" value={overview.panelDefaults?.updatedAt ? new Date(overview.panelDefaults.updatedAt).toLocaleString() : "Never"} readOnly />
                   </div>
                   <div className="mt-4">
-                    <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#7f8ba6]">Description</label>
+                    <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Description</label>
                     <input
                       value={defaultDescription}
                       onChange={(event) => setDefaultDescription(event.target.value)}
-                      className="luxx-input"
+                      className="cider-input"
                       placeholder="Short note about this default table"
                     />
                   </div>
                 </div>
 
-                <button onClick={savePanelDefaults} disabled={savingDefaults} className="luxx-button luxx-button-primary min-w-[180px] justify-center disabled:opacity-50">
+                <button onClick={savePanelDefaults} disabled={savingDefaults} className="cider-button cider-button-primary min-w-[180px] justify-center disabled:opacity-50">
                   <Save size={14} />
                   {savingDefaults ? "Saving..." : "Save Table"}
                 </button>
               </div>
             </section>
 
-            <section className="luxx-surface overflow-hidden">
-              <div className="luxx-strip px-5 py-3">
-                <p className="luxx-section-title">Lua Table</p>
+            <section className="cider-surface overflow-hidden">
+              <div className="cider-strip px-5 py-3">
+                <p className="cider-section-title">Lua Table</p>
               </div>
               <div className="p-5">
                 <textarea
                   value={defaultLuaContent}
                   onChange={(event) => setDefaultLuaContent(event.target.value)}
                   rows={24}
-                  className="luxx-input min-h-[560px] resize-y font-mono text-[12px] leading-6"
-                  placeholder='shared.luxx = { ["Example"] = { ["Enabled"] = true } }'
+                  className="cider-input min-h-[560px] resize-y font-mono text-[12px] leading-6"
+                  placeholder='shared.cider = { ["Example"] = { ["Enabled"] = true } }'
                 />
               </div>
             </section>
@@ -307,24 +307,24 @@ export default function AdminPanel() {
           <motion.div key="stats" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-4">
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {stats.map((card) => (
-                <div key={card.label} className="luxx-surface px-5 py-5">
+                <div key={card.label} className="cider-surface px-5 py-5">
                   <p className="text-3xl font-black text-white">{card.value}</p>
-                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7f8ba6]">{card.label}</p>
+                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6d6d73]">{card.label}</p>
                 </div>
               ))}
             </div>
 
-            <div className="luxx-surface px-5 py-5">
+            <div className="cider-surface px-5 py-5">
               <div className="flex items-center gap-3">
-                <Shield className="text-[#8ab3ff]" size={18} />
+                <Shield className="text-[#c99a4b]" size={18} />
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white">Audit Log</p>
               </div>
               <div className="mt-4 space-y-3">
                 {overview.auditLogs.slice(0, 8).map((entry) => (
-                  <div key={entry.id} className="border border-white/[0.06] bg-[#0a121d] px-4 py-3">
+                  <div key={entry.id} className="border border-white/[0.06] bg-[#0b0b0d] px-4 py-3">
                     <p className="text-sm font-semibold text-white">{entry.action}</p>
-                    <p className="mt-1 text-sm text-[#90a0bc]">{entry.details}</p>
-                    <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#6f7d99]">{new Date(entry.createdAt).toLocaleString()}</p>
+                    <p className="mt-1 text-sm text-[#9a9a9f]">{entry.details}</p>
+                    <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#6d6d73]">{new Date(entry.createdAt).toLocaleString()}</p>
                   </div>
                 ))}
               </div>
@@ -358,13 +358,13 @@ function UserDetailsModal({ user, license, session, configs, onClose }) {
       onClick={onClose}
     >
       <motion.div
-        className="luxx-surface w-full max-w-lg p-6"
+        className="cider-surface w-full max-w-lg p-6"
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
         onClick={(event) => event.stopPropagation()}
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8ebfff]">Account Details</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#c99a4b]">Account Details</p>
         <h2 className="mt-2 text-2xl font-black text-white">{user.displayName || "Unnamed"}</h2>
 
         <div className="mt-5 space-y-3 text-sm">
@@ -386,7 +386,7 @@ function UserDetailsModal({ user, license, session, configs, onClose }) {
           <DetailRow label="Configs Owned" value={String(configs.length)} />
         </div>
 
-        <button onClick={onClose} className="luxx-button luxx-button-primary mt-6 w-full justify-center">
+        <button onClick={onClose} className="cider-button cider-button-primary mt-6 w-full justify-center">
           Close
         </button>
       </motion.div>
@@ -397,21 +397,21 @@ function UserDetailsModal({ user, license, session, configs, onClose }) {
 function DetailRow({ label, value }) {
   return (
     <div className="flex items-center justify-between border-b border-white/5 pb-2">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7f8ba6]">{label}</span>
-      <span className="font-mono text-[#d7e6ff]">{value}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6d6d73]">{label}</span>
+      <span className="font-mono text-[#dcdce0]">{value}</span>
     </div>
   );
 }
 
 function DataTable({ headers, rows }) {
   return (
-    <div className="luxx-surface overflow-hidden">
+    <div className="cider-surface overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-white/10">
               {headers.map((header) => (
-                <th key={header} className="px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7f8ba6]">
+                <th key={header} className="px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6d6d73]">
                   {header}
                 </th>
               ))}
@@ -421,7 +421,7 @@ function DataTable({ headers, rows }) {
             {rows.map((row, rowIndex) => (
               <tr key={rowIndex} className="border-b border-white/5 last:border-b-0">
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex} className="px-4 py-4 text-sm text-[#d0dbef]">
+                  <td key={cellIndex} className="px-4 py-4 text-sm text-[#dcdce0]">
                     {cell}
                   </td>
                 ))}
@@ -436,7 +436,7 @@ function DataTable({ headers, rows }) {
 
 function ActionText({ children, onClick }) {
   return (
-    <button onClick={onClick} className="luxx-button px-3 py-1.5">
+    <button onClick={onClick} className="cider-button px-3 py-1.5">
       {children}
     </button>
   );
@@ -445,12 +445,12 @@ function ActionText({ children, onClick }) {
 function Field({ label, value, onChange, readOnly = false }) {
   return (
     <div>
-      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#7f8ba6]">{label}</label>
+      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">{label}</label>
       <input
         value={value}
         onChange={onChange ? (event) => onChange(event.target.value) : undefined}
         readOnly={readOnly}
-        className={`luxx-input ${readOnly ? "cursor-default text-[#9ba9c4]" : ""}`}
+        className={`cider-input ${readOnly ? "cursor-default text-[#9a9a9f]" : ""}`}
       />
     </div>
   );

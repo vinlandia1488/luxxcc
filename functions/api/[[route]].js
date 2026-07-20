@@ -1,6 +1,6 @@
 /* ============================================================
-   LUXX – Cloudflare Pages Functions API (D1 edition)
-   Binding: LUXX_DB (D1)  |  Env: LUXX_SESSION_SECRET
+   CIDER – Cloudflare Pages Functions API (D1 edition)
+   Binding: CIDER_DB (D1)  |  Env: CIDER_SESSION_SECRET
    ============================================================ */
 
 const ITERATIONS        = 100000;
@@ -78,9 +78,9 @@ async function verifySessionToken(secret, token) {
 }
 
 function cookieHeader(token) {
-  return `luxx_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}; Secure`;
+  return `cider_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}; Secure`;
 }
-function clearCookieHeader() { return 'luxx_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Secure'; }
+function clearCookieHeader() { return 'cider_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Secure'; }
 
 // ---------------------------------------------------------------------------
 // D1 – schema + seed
@@ -93,7 +93,7 @@ async function ensureSchema(db) {
     `CREATE TABLE IF NOT EXISTS configs (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, name TEXT NOT NULL, tier TEXT NOT NULL DEFAULT 'Legit', description TEXT, lua_content TEXT NOT NULL, is_active INTEGER NOT NULL DEFAULT 1, visibility TEXT NOT NULL DEFAULT 'private', price INTEGER NOT NULL DEFAULT 0, is_published INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS purchases (id TEXT PRIMARY KEY, buyer_id TEXT NOT NULL, config_id TEXT NOT NULL, config_name TEXT, seller_id TEXT, price_paid INTEGER NOT NULL DEFAULT 0, purchased_at TEXT NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS script_sessions (id TEXT PRIMARY KEY, user_id TEXT UNIQUE NOT NULL, session_code TEXT NOT NULL, online INTEGER NOT NULL DEFAULT 0, game TEXT, executor TEXT, version TEXT, last_seen_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
-    `CREATE TABLE IF NOT EXISTS panel_defaults (id TEXT PRIMARY KEY, dashboard_title TEXT NOT NULL DEFAULT 'LUXX', dashboard_tier TEXT NOT NULL DEFAULT 'Custom', dashboard_description TEXT, dashboard_lua_content TEXT, updated_at TEXT NOT NULL, updated_by TEXT)`,
+    `CREATE TABLE IF NOT EXISTS panel_defaults (id TEXT PRIMARY KEY, dashboard_title TEXT NOT NULL DEFAULT 'CIDER', dashboard_tier TEXT NOT NULL DEFAULT 'Custom', dashboard_description TEXT, dashboard_lua_content TEXT, updated_at TEXT NOT NULL, updated_by TEXT)`,
     `CREATE TABLE IF NOT EXISTS audit_logs (id TEXT PRIMARY KEY, actor_user_id TEXT, action TEXT NOT NULL, details TEXT, created_at TEXT NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS password_resets (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, token TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS db_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`,
@@ -111,12 +111,12 @@ async function seedIfNeeded(db) {
   const adminPwHash  = await createPasswordHash('adminhelllo1234');
   const adminKeyHash = await hashLicenseKey('ADMIN-INTERNAL-KEY');
   const startKeyHash = await hashLicenseKey('adminkey1234');
-  const DEFAULT_LUA  = "shared.luxxcc = {\n\t['Globals'] = {\n\t\t['Key'] = \"YOUR-KEY-HERE\",\n\t},\n}";
+  const DEFAULT_LUA  = "shared.cider = {\n\t['Globals'] = {\n\t\t['Key'] = \"YOUR-KEY-HERE\",\n\t},\n}";
   await db.batch([
-    db.prepare('INSERT OR IGNORE INTO users (id,email,password_hash,display_name,role,is_banned,license_key_id,discord_username,discord_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(adminId,'admin',adminPwHash,'Luxx Admin','admin',0,adminLicId,'','',now,now),
+    db.prepare('INSERT OR IGNORE INTO users (id,email,password_hash,display_name,role,is_banned,license_key_id,discord_username,discord_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(adminId,'admin',adminPwHash,'Cider Admin','admin',0,adminLicId,'','',now,now),
     db.prepare('INSERT OR IGNORE INTO license_keys (id,key_preview,key_hash,status,created_by,note,claimed_by_user_id,created_at,updated_at,claimed_at) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(adminLicId,'ADMIN-INTERNAL-KEY',adminKeyHash,'used','system','Seed admin license',adminId,now,now,now),
     db.prepare('INSERT OR IGNORE INTO license_keys (id,key_preview,key_hash,status,created_by,note,claimed_by_user_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(starterLicId,'adminkey1234',startKeyHash,'active','system','Starter registration key',null,now,now),
-    db.prepare('INSERT OR IGNORE INTO panel_defaults (id,dashboard_title,dashboard_tier,dashboard_description,dashboard_lua_content,updated_at,updated_by) VALUES (?,?,?,?,?,?,?)').bind('singleton','LUXX','Custom','Bundled LUXX config.',DEFAULT_LUA,now,adminId),
+    db.prepare('INSERT OR IGNORE INTO panel_defaults (id,dashboard_title,dashboard_tier,dashboard_description,dashboard_lua_content,updated_at,updated_by) VALUES (?,?,?,?,?,?,?)').bind('singleton','CIDER','Custom','Bundled CIDER config.',DEFAULT_LUA,now,adminId),
     db.prepare('INSERT OR IGNORE INTO db_meta (key,value) VALUES (?,?)').bind('seeded','1'),
   ]);
 }
@@ -206,7 +206,7 @@ async function buildHomePayload(db, user) {
   const defaults  = await dbPanelDefaults(db);
   const targets   = ['http://localhost:5173', 'http://127.0.0.1:5173'];
   const loaderCmd = licKeyStr
-    ? `local l="${licKeyStr}";local u={"${targets.join('","')}"};for _,b in ipairs(u) do local ok,s=pcall(function() return game:HttpGet(b.."/api/script/loader?license="..l) end) if ok and s and #s>0 then return loadstring(s)() end end error("LUXX local loader unreachable")`
+    ? `local l="${licKeyStr}";local u={"${targets.join('","')}"};for _,b in ipairs(u) do local ok,s=pcall(function() return game:HttpGet(b.."/api/script/loader?license="..l) end) if ok and s and #s>0 then return loadstring(s)() end end error("CIDER local loader unreachable")`
     : "print('No license key found')";
   const now = Date.now();
   const lastSeen = session?.lastSeenAt ? new Date(session.lastSeenAt).getTime() : 0;
@@ -240,10 +240,10 @@ async function buildHomePayload(db, user) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const db = env.LUXX_DB;
-  if (!db) return new Response(JSON.stringify({ error: 'LUXX_DB D1 binding is missing' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+  const db = env.CIDER_DB;
+  if (!db) return new Response(JSON.stringify({ error: 'CIDER_DB D1 binding is missing' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
 
-  const SESSION_SECRET = env.LUXX_SESSION_SECRET || 'luxx-dev-session-secret';
+  const SESSION_SECRET = env.CIDER_SESSION_SECRET || 'cider-dev-session-secret';
 
   try {
     await ensureSchema(db);
@@ -273,7 +273,7 @@ export async function onRequest(context) {
     }, {});
 
   const getUser = async () => {
-    const tok = parseCookies().luxx_session;
+    const tok = parseCookies().cider_session;
     const pl  = await verifySessionToken(SESSION_SECRET, tok);
     if (!pl) return null;
     return dbUser(db, pl.userId);
@@ -673,7 +673,7 @@ export async function onRequest(context) {
       licKeyRaw = url.searchParams.get('licenseKey') || url.searchParams.get('license');
       game = url.searchParams.get('game'); executor = url.searchParams.get('executor'); version = url.searchParams.get('version');
     }
-    const licKey = String(licKeyRaw || request.headers.get('x-luxx-license') || '').trim().toUpperCase();
+    const licKey = String(licKeyRaw || request.headers.get('x-cider-license') || '').trim().toUpperCase();
     if (!licKey) return json(400, { error: 'License key is required' });
     const license = await dbLicenseByHash(db, await hashLicenseKey(licKey));
     if (!license || !license.claimedByUserId) return json(403, { error: 'License is not linked to a user account' });
@@ -689,7 +689,7 @@ export async function onRequest(context) {
   // ── Script Disconnect ───────────────────────────────────────────────────
   if (pathname === '/script/disconnect' && method === 'POST') {
     const b = await getBody();
-    const licKey = String(b.licenseKey || request.headers.get('x-luxx-license') || '').trim().toUpperCase();
+    const licKey = String(b.licenseKey || request.headers.get('x-cider-license') || '').trim().toUpperCase();
     if (!licKey) return json(400, { error: 'License key is required' });
     const license = await dbLicenseByHash(db, await hashLicenseKey(licKey));
     if (!license || !license.claimedByUserId) return json(403, { error: 'License is not linked to a user account' });
@@ -714,7 +714,7 @@ export async function onRequest(context) {
     if (!license || !license.claimedByUserId) return json(403, { error: 'License is not linked to a user account' });
     const user = await dbUser(db, license.claimedByUserId);
     if (!user || user.isBanned) return json(403, { error: 'Account is unavailable' });
-    const stub = `-- LUXX Loader\n-- License: ${licKey}\nprint("LUXX loaded for ${user.displayName}")`;
+    const stub = `-- CIDER Loader\n-- License: ${licKey}\nprint("CIDER loaded for ${user.displayName}")`;
     return txt(200, injectLicenseIntoLua(stub, licKey), { 'Cache-Control': 'no-store' });
   }
 

@@ -6,43 +6,43 @@
 
 @layer base {
   :root {
-    --background: 220 32% 6%;
-    --foreground: 215 44% 94%;
-    --card: 221 29% 11%;
-    --card-foreground: 215 44% 94%;
-    --popover: 221 29% 11%;
-    --popover-foreground: 215 44% 94%;
-    --primary: 210 100% 77%;
-    --primary-foreground: 221 44% 10%;
-    --secondary: 218 22% 18%;
-    --secondary-foreground: 215 32% 86%;
-    --muted: 219 22% 18%;
-    --muted-foreground: 219 18% 58%;
-    --accent: 216 36% 23%;
-    --accent-foreground: 215 44% 94%;
-    --destructive: 350 64% 56%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 24% 18%;
-    --input: 220 24% 18%;
-    --ring: 210 100% 77%;
-    --chart-1: 210 100% 77%;
-    --chart-2: 45 80% 72%;
-    --chart-3: 146 60% 66%;
-    --chart-4: 18 90% 68%;
-    --chart-5: 350 78% 74%;
-    --radius: 0.75rem;
-    --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --background: 240 10% 3%;
+    --foreground: 0 0% 90%;
+    --card: 240 8% 6%;
+    --card-foreground: 0 0% 90%;
+    --popover: 240 8% 6%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 34 42% 48%;
+    --primary-foreground: 40 30% 6%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 0 0% 82%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 0 0% 90%;
+    --destructive: 0 52% 42%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 240 5% 15%;
+    --input: 240 5% 15%;
+    --ring: 34 42% 48%;
+    --chart-1: 34 42% 48%;
+    --chart-2: 0 0% 60%;
+    --chart-3: 0 0% 40%;
+    --chart-4: 34 30% 32%;
+    --chart-5: 0 0% 74%;
+    --radius: 0rem;
+    --font-heading: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --sidebar-background: 220 32% 8%;
-    --sidebar-foreground: 215 44% 94%;
-    --sidebar-primary: 210 100% 77%;
-    --sidebar-primary-foreground: 221 44% 10%;
-    --sidebar-accent: 216 36% 23%;
-    --sidebar-accent-foreground: 215 44% 94%;
-    --sidebar-border: 220 24% 18%;
-    --sidebar-ring: 210 100% 77%;
+    --sidebar-background: 240 10% 4%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 34 42% 48%;
+    --sidebar-primary-foreground: 40 30% 6%;
+    --sidebar-accent: 240 5% 14%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 240 5% 15%;
+    --sidebar-ring: 34 42% 48%;
   }
 }
 
@@ -57,11 +57,11 @@
 
   body {
     @apply bg-background text-foreground font-body;
-    background-color: #060910;
+    background-color: #050506;
     background-image:
-      radial-gradient(circle at top, rgba(63, 108, 191, 0.11), transparent 28%),
-      radial-gradient(circle at 1px 1px, rgba(110, 129, 168, 0.15) 1px, transparent 0);
-    background-size: auto, 32px 32px;
+      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 40px 40px;
     min-height: 100vh;
   }
 
@@ -71,87 +71,87 @@
 }
 
 @layer components {
-  .luxx-shell {
+  .cider-shell {
     @apply mx-auto w-full max-w-[1180px] px-4 sm:px-6;
   }
 
-  .luxx-surface {
-    @apply border border-white/[0.06] bg-[#141925]/95 shadow-[0_0_0_1px_rgba(255,255,255,0.01),0_30px_80px_rgba(0,0,0,0.24)];
+  .cider-surface {
+    @apply border border-[#26262b] bg-[#0b0b0d];
   }
 
-  .luxx-surface-soft {
-    @apply border border-white/[0.05] bg-[#121722]/92;
+  .cider-surface-soft {
+    @apply border border-[#1f1f23] bg-[#0d0d10];
   }
 
-  .luxx-strip {
-    @apply border-b border-white/[0.05] bg-[linear-gradient(180deg,rgba(28,35,51,0.98),rgba(20,26,39,0.96))];
+  .cider-strip {
+    @apply border-b border-[#26262b] bg-[#0a0a0c];
   }
 
-  .luxx-nav-link {
-    @apply relative inline-flex h-[48px] items-center px-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7f8ca9] transition-colors hover:text-[#d9e7ff];
+  .cider-nav-link {
+    @apply relative inline-flex h-[48px] items-center px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6d6d73] transition-colors hover:text-[#e6e6e6];
   }
 
-  .luxx-nav-link-active {
-    @apply text-[#69b0ff];
+  .cider-nav-link-active {
+    @apply text-[#c99a4b];
   }
 
-  .luxx-nav-link-active::after {
+  .cider-nav-link-active::after {
     content: "";
-    @apply absolute inset-x-0 bottom-0 h-px bg-[#69b0ff];
+    @apply absolute inset-x-0 bottom-0 h-[2px] bg-[#c99a4b];
   }
 
-  .luxx-icon-button {
-    @apply inline-flex h-9 w-9 items-center justify-center border border-white/[0.08] bg-white/[0.02] text-[#7f8ca9] transition-colors hover:text-white;
+  .cider-icon-button {
+    @apply inline-flex h-9 w-9 items-center justify-center border border-[#26262b] bg-[#0a0a0c] text-[#6d6d73] transition-colors hover:border-[#3a3a40] hover:text-[#e6e6e6];
   }
 
-  .luxx-button {
-    @apply inline-flex items-center justify-center gap-2 border border-white/[0.08] bg-[#111723] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.24em] text-[#c9d3e6] transition-colors hover:border-white/[0.16] hover:text-white;
+  .cider-button {
+    @apply inline-flex items-center justify-center gap-2 border border-[#2c2c31] bg-[#0d0d10] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#b4b4ba] transition-colors hover:border-[#4a4a50] hover:bg-[#131316] hover:text-[#f0f0f0];
   }
 
-  .luxx-button-primary {
-    @apply border-[#29436d] bg-[#162238] text-[#dce7fb] hover:bg-[#1a2840];
+  .cider-button-primary {
+    @apply border-[#c99a4b] bg-[#c99a4b] text-[#141008] hover:bg-[#d6a856] hover:text-[#141008];
   }
 
-  .luxx-button-danger {
-    @apply border-[#5d232a] bg-[#29161c] text-[#ff6d6d] hover:bg-[#331920];
+  .cider-button-danger {
+    @apply border-[#5d2323] bg-[#1c1010] text-[#d66] hover:bg-[#241414] hover:text-[#e77];
   }
 
-  .luxx-tag {
-    @apply inline-flex items-center border border-[#35517c] bg-[#18243b] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8abcff];
+  .cider-tag {
+    @apply inline-flex items-center border border-[#3a3a40] bg-[#111114] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#c99a4b];
   }
 
-  .luxx-section-title {
-    @apply text-[11px] font-bold uppercase tracking-[0.26em] text-[#ffffff];
+  .cider-section-title {
+    @apply font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-[#e6e6e6];
   }
 
-  .luxx-label {
-    @apply text-[11px] font-semibold uppercase tracking-[0.26em] text-[#67748f];
+  .cider-label {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#6d6d73];
   }
 
-  .luxx-input {
-    @apply w-full border border-white/[0.08] bg-[#0b1019] px-4 py-3 text-sm text-white placeholder:text-[#44506a] focus:border-[#335486] focus:outline-none;
+  .cider-input {
+    @apply w-full border border-[#26262b] bg-[#080809] px-4 py-3 text-sm text-[#e6e6e6] placeholder:text-[#4a4a50] focus:border-[#c99a4b] focus:outline-none;
   }
 
-  .luxx-divider {
-    @apply border-t border-white/[0.05];
+  .cider-divider {
+    @apply border-t border-[#1f1f23];
   }
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #08101b; }
-::-webkit-scrollbar-thumb { background: #22314d; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: #30466f; }
+::-webkit-scrollbar-track { background: #050506; }
+::-webkit-scrollbar-thumb { background: #26262b; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a40; }
 
-.lua-keyword   { color: #4ca3ff; }
-.lua-string    { color: #7db7ff; }
-.lua-number    { color: #ff8f5a; }
-.lua-boolean   { color: #ff8f5a; }
-.lua-comment   { color: #5d6c89; font-style: italic; }
-.lua-function  { color: #d3e1ff; }
-.lua-operator  { color: #73809b; }
-.lua-bracket   { color: #73809b; }
-.lua-key       { color: #88b7ff; }
-.lua-table-key { color: #c76dff; }
+.lua-keyword   { color: #c99a4b; }
+.lua-string    { color: #9a9a9f; }
+.lua-number    { color: #d0863f; }
+.lua-boolean   { color: #d0863f; }
+.lua-comment   { color: #55555c; font-style: italic; }
+.lua-function  { color: #cfcfd4; }
+.lua-operator  { color: #6d6d73; }
+.lua-bracket   { color: #6d6d73; }
+.lua-key       { color: #b4b4ba; }
+.lua-table-key { color: #c99a4b; }
 
 @keyframes fadeSlideIn {
   from { opacity: 0; transform: translateY(6px); }

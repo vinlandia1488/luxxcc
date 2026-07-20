@@ -29,16 +29,16 @@ export default function LuaHighlighter({ code, maxHeight = "500px", minHeight = 
   const lines = highlightLua(code || "");
 
   return (
-    <div className="luxx-surface overflow-hidden">
+    <div className="cider-surface overflow-hidden">
       <div className="overflow-auto" style={{ maxHeight, minHeight }}>
         <table className="w-full border-collapse">
           <tbody>
             {lines.map((line) => (
               <tr key={line.lineNum} className="hover:bg-white/[0.01]">
                 <td
-                  className="select-none border-r border-white/[0.05] bg-[#101521] pl-4 pr-5 text-right font-mono text-xs"
+                  className="select-none border-r border-white/[0.05] bg-[#0b0b0d] pl-4 pr-5 text-right font-mono text-xs"
                   style={{
-                    color: "#5f6d88",
+                    color: "#55555c",
                     width: "70px",
                     minWidth: "70px",
                     lineHeight: "1.72",
@@ -47,9 +47,9 @@ export default function LuaHighlighter({ code, maxHeight = "500px", minHeight = 
                   {line.lineNum}
                 </td>
                 <td
-                  className="whitespace-pre bg-[#131825] pl-5 pr-6 font-mono text-xs"
+                  className="whitespace-pre bg-[#0b0b0d] pl-5 pr-6 font-mono text-xs"
                   style={{
-                    color: "#b7c4dd",
+                    color: "#b4b4ba",
                     lineHeight: "1.72",
                   }}
                   dangerouslySetInnerHTML={{ __html: line.html }}

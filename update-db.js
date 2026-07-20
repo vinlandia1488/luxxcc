@@ -7,11 +7,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Read the default config
-const defaultConfigPath = path.join(__dirname, 'default-luxx-config.lua');
+const defaultConfigPath = path.join(__dirname, 'default-cider-config.lua');
 const defaultConfigContent = fs.readFileSync(defaultConfigPath, 'utf8');
 
 // Read current DB
-const dbPath = path.join(__dirname, '.data', 'luxx-db.json');
+const dbPath = path.join(__dirname, '.data', 'cider-db.json');
 const db = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
 
 // Update panelDefaults and configs

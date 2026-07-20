@@ -128,7 +128,7 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#8ab3ff]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#c99a4b]" />
       </div>
     );
   }
@@ -142,7 +142,7 @@ export default function Dashboard() {
       <motion.section
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="luxx-surface px-6 py-5"
+        className="cider-surface px-6 py-5"
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -151,14 +151,14 @@ export default function Dashboard() {
                 {dashboardTitle.toUpperCase()}
               </h1>
             </div>
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#77b6ff]">
+            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#c99a4b]">
               Config loaded: {(displayedConfig?.tier || "No active config").toUpperCase()}
             </p>
           </div>
 
           <div className="grid gap-2 sm:grid-cols-3">
             <ActionButton icon={RefreshCcw} label="Reset" onClick={resetConfig} tone="danger" disabled={!displayedConfig || applyBusy} />
-            <Link to="/configs" className="luxx-button">
+            <Link to="/configs" className="cider-button">
               Configs
             </Link>
             <ActionButton
@@ -180,12 +180,12 @@ export default function Dashboard() {
             minHeight: "400px",
             overflowY: "auto",
             overflowX: "auto",
-            backgroundColor: "#131825",
+            backgroundColor: "#0b0b0d",
           }}
         >
           <div
             aria-hidden="true"
-            className="select-none border-r border-white/[0.06] text-right font-mono text-xs leading-[1.72] text-[#4a5568]"
+            className="select-none border-r border-white/[0.06] text-right font-mono text-xs leading-[1.72] text-[#55555c]"
             style={{
               paddingTop: 24,
               paddingBottom: 24,
@@ -205,7 +205,7 @@ export default function Dashboard() {
             padding={24}
             className="flex-1 font-mono text-xs leading-[1.72]"
             style={{
-              backgroundColor: "#131825",
+              backgroundColor: "#0b0b0d",
               fontFamily: '"Fira Code", "Fira Mono", monospace',
               overflow: "visible",
             }}
@@ -218,14 +218,14 @@ export default function Dashboard() {
             height: 12px;
           }
           .editor-scrollbar::-webkit-scrollbar-track {
-            background: #0f1420;
+            background: #080809;
           }
           .editor-scrollbar::-webkit-scrollbar-thumb {
-            background: #2d3a52;
+            background: #26262b;
             border-radius: 6px;
           }
           .editor-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #3d4a62;
+            background: #3a3a40;
           }
         `}</style>
       </motion.section>
@@ -238,7 +238,7 @@ function ActionButton({ icon: Icon, label, onClick, tone = "default", disabled =
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`luxx-button ${tone === "danger" ? "luxx-button-danger" : ""} ${disabled ? "pointer-events-none opacity-50" : ""}`}
+      className={`cider-button ${tone === "danger" ? "cider-button-danger" : ""} ${disabled ? "pointer-events-none opacity-50" : ""}`}
     >
       <Icon size={14} />
       {label}
@@ -247,5 +247,5 @@ function ActionButton({ icon: Icon, label, onClick, tone = "default", disabled =
 }
 
 function displayedTitleFallback(activeConfig, dashboardDefault) {
-  return activeConfig?.name || dashboardDefault?.dashboardTitle || "LUXX";
+  return activeConfig?.name || dashboardDefault?.dashboardTitle || "CIDER";
 }

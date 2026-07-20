@@ -1,4 +1,4 @@
-shared.luxxcc = {
+shared.cider = {
 
 	['Globals'] = {
 		['Key'] = "ADMIN-INTERNAL-KEY",

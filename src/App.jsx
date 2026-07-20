@@ -41,7 +41,7 @@ const AuthenticatedApp = () => {
 
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center" style={{ background: "#07070d" }}>
+      <div className="fixed inset-0 flex items-center justify-center" style={{ background: "#050506" }}>
         <div className="w-8 h-8 border-2 border-cyan-400/20 border-t-cyan-400 rounded-full animate-spin"></div>
       </div>
     );

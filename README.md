@@ -1,12 +1,12 @@
-# Luxx Web
+# Cider Web
 
-Local Luxx web panel with:
+Local Cider web panel with:
 
 - Secure email/password authentication with salted PBKDF2 hashing
 - Signed `HttpOnly` session cookies
 - Admin-created license keys required for registration
 - Config dashboard, marketplace, and admin moderation panel
-- Local script heartbeat endpoints used by `luxx.lua` live sync
+- Local script heartbeat endpoints used by `cider.lua` live sync
 
 ## Run locally
 
@@ -32,7 +32,7 @@ The Vite dev server now hosts both the frontend and the local API.
 - Admin password: `adminhelllo1234`
 - Starter license key: `adminkey1234`
 
-Data is stored in `./.data/luxx-db.json`.
+Data is stored in `./.data/cider-db.json`.
 
 ## API notes
 
@@ -57,6 +57,6 @@ Current local endpoints include:
 
 ## Live sync
 
-- `luxx.lua` polls `http://127.0.0.1:5173/api/script/heartbeat`
-- It sends the license key from `shared.luxxcc.Globals.Key`
+- `cider.lua` polls `http://127.0.0.1:5173/api/script/heartbeat`
+- It sends the license key from `shared.cider.Globals.Key`
 - The dashboard `Apply` button saves the active config, and the Lua script pulls the updated config automatically on the next poll

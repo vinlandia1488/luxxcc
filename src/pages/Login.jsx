@@ -30,16 +30,16 @@ export default function Login() {
     }
   };
 
-  const inputClassName = "luxx-input text-[15px]";
+  const inputClassName = "cider-input text-[15px]";
 
   return (
     <AuthLayout
       title="LOGIN"
-      subtitle="LUXX"
+      subtitle="CIDER"
       footer={
         <>
-          <span className="uppercase tracking-[0.18em] text-[#7f90ae]">No account?</span>{" "}
-          <Link to="/register" className="font-semibold text-white transition-colors hover:text-[#c9d0dc]">
+          <span className="uppercase tracking-[0.18em] text-[#8a8a90]">No account?</span>{" "}
+          <Link to="/register" className="font-semibold text-white transition-colors hover:text-[#cfcfd4]">
             Register
           </Link>
         </>
@@ -53,7 +53,7 @@ export default function Login() {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="mb-2 block text-[12px] font-medium uppercase tracking-[0.16em] text-[#97a3b9]">
+          <label className="mb-2 block text-[12px] font-medium uppercase tracking-[0.16em] text-[#9a9a9f]">
             Username
           </label>
           <input
@@ -70,10 +70,10 @@ export default function Login() {
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#97a3b9]">
+            <label className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#9a9a9f]">
               Password
             </label>
-            <Link to="/forgot-password" className="text-[11px] uppercase tracking-[0.12em] text-[#8b8b8b] transition-colors hover:text-white">
+            <Link to="/forgot-password" className="text-[11px] uppercase tracking-[0.12em] text-[#8a8a90] transition-colors hover:text-white">
               Forgot
             </Link>
           </div>
@@ -90,7 +90,7 @@ export default function Login() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5a5f6e] hover:text-white transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#55555c] hover:text-white transition-colors"
               tabIndex={-1}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -101,7 +101,7 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center border border-[#29436d] bg-[#162238] px-4 py-3 text-[15px] font-black uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1a2840] disabled:opacity-50"
+          className="flex w-full items-center justify-center border border-[#2c2c31] bg-[#131316] px-4 py-3 text-[15px] font-black uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1a1a1e] disabled:opacity-50"
         >
           {loading ? (
             <>
