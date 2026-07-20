@@ -10,6 +10,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from '@/components/ProtectedRoute';
 
 // Auth pages
+import Connect from '@/pages/Connect';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
@@ -41,8 +42,8 @@ const AuthenticatedApp = () => {
 
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center" style={{ background: "#050506" }}>
-        <div className="w-8 h-8 border-2 border-cyan-400/20 border-t-cyan-400 rounded-full animate-spin"></div>
+      <div className="fixed inset-0 flex items-center justify-center" style={{ background: "#05070e" }}>
+        <div className="w-8 h-8 border-2 border-[#1b2740] border-t-[#5c82c4] rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -56,12 +57,13 @@ const AuthenticatedApp = () => {
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
+        <Route path="/connect" element={<MotionRoute element={<Connect />} />} />
         <Route path="/login" element={<MotionRoute element={<Login />} />} />
         <Route path="/register" element={<MotionRoute element={<Register />} />} />
         <Route path="/forgot-password" element={<MotionRoute element={<ForgotPassword />} />} />
         <Route path="/reset-password" element={<MotionRoute element={<ResetPassword />} />} />
 
-        <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/connect" replace />} />}>
           <Route element={<AppLayout />}>
             <Route path="/" element={<MotionRoute element={<HomePage />} />} />
             <Route path="/dashboard" element={<MotionRoute element={<Dashboard />} />} />

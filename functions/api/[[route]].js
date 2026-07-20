@@ -8,6 +8,42 @@ const SESSION_TTL_MS    = 1000 * 60 * 60 * 24 * 7;
 const SCRIPT_POLL_WINDOW_MS = 10000;
 const DISCORD_CLIENT_ID     = '1523261220017279046';
 const DISCORD_CLIENT_SECRET = 'l0E0niNk-7Tr01mo7x3HEun0dTe7g5RO';
+// Discord IDs that are always allowed and treated as admins.
+const ADMIN_DISCORD_IDS     = ['1522223420656320655'];
+
+async function fetchWhitelistIds(whitelistUrl) {
+  if (!whitelistUrl) return [];
+  try {
+    const resp = await fetch(whitelistUrl, { headers: { 'Cache-Control': 'no-cache' } });
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const list = Array.isArray(data) ? data : Array.isArray(data && data.whitelist) ? data.whitelist : [];
+    return list.map(e => String(typeof e === 'object' && e ? (e.id ?? e.discordId ?? '') : e).trim()).filter(Boolean);
+  } catch { return []; }
+}
+
+async function exchangeDiscordCode(code, redirectUri, clientSecret) {
+  const tokenResp = await fetch('https://discord.com/api/oauth2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: DISCORD_CLIENT_ID,
+      client_secret: clientSecret || DISCORD_CLIENT_SECRET,
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: redirectUri,
+    }),
+  });
+  const tokenData = await tokenResp.json();
+  if (!tokenData.access_token) return { error: 'Discord token exchange failed' };
+  const userResp = await fetch('https://discord.com/api/users/@me', {
+    headers: { Authorization: `Bearer ${tokenData.access_token}` },
+  });
+  const userData = await userResp.json();
+  if (!userData.id) return { error: 'Failed to fetch Discord profile' };
+  const discordUsername = userData.username + (userData.discriminator && userData.discriminator !== '0' ? `#${userData.discriminator}` : '');
+  return { discordId: String(userData.id), discordUsername };
+}
 
 // ---------------------------------------------------------------------------
 // Web-Crypto helpers
@@ -328,6 +364,58 @@ export async function onRequest(context) {
     }
   }
 
+  // ── Discord Connect + Whitelist Login ─────────────────────────────────────
+  if (pathname === '/auth/discord/login' && method === 'POST') {
+    const body = await getBody();
+    const code = String(body.code || '');
+    const redirectUri = String(body.redirectUri || '');
+    if (!code || !redirectUri) return json(400, { error: 'Code and redirectUri are required' });
+
+    let profile;
+    try {
+      profile = await exchangeDiscordCode(code, redirectUri, env.DISCORD_CLIENT_SECRET);
+    } catch (e) {
+      return json(500, { error: 'Discord exchange failed: ' + e.message });
+    }
+    if (profile.error) return json(400, { error: profile.error });
+
+    const { discordId, discordUsername } = profile;
+    const isAdmin = ADMIN_DISCORD_IDS.includes(discordId);
+    let whitelisted = isAdmin;
+    if (!whitelisted) {
+      const ids = await fetchWhitelistIds(env.CIDER_WHITELIST_URL);
+      whitelisted = ids.includes(discordId);
+    }
+    if (!whitelisted) {
+      return json(403, { error: 'You are not whitelisted.', code: 'not_whitelisted', discordUsername, discordId });
+    }
+
+    const now = new Date().toISOString();
+    let user = rowToUser(await db.prepare('SELECT * FROM users WHERE discord_id=?').bind(discordId).first());
+    if (!user) {
+      const uid = await randomId(16);
+      const licId = await randomId(16);
+      const rawKey = 'CIDER-' + (await randomId(4)).toUpperCase();
+      const keyHash = await hashLicenseKey(rawKey);
+      await db.batch([
+        db.prepare('INSERT INTO license_keys (id,key_preview,key_hash,status,created_by,note,claimed_by_user_id,created_at,updated_at,claimed_at) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(licId, rawKey, keyHash, 'used', 'discord', `Auto-issued for Discord ${discordUsername}`, uid, now, now, now),
+        db.prepare('INSERT INTO users (id,email,password_hash,display_name,role,is_banned,license_key_id,discord_username,discord_id,created_at,updated_at,last_login_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(uid, `discord_${discordId}`, '', discordUsername || `Discord ${discordId}`, isAdmin ? 'admin' : 'user', 0, licId, discordUsername, discordId, now, now, now),
+        db.prepare('INSERT OR IGNORE INTO script_sessions (id,user_id,session_code,online,created_at,updated_at) VALUES (?,?,?,0,?,?)').bind(await randomId(12), uid, (await randomId(4)).toUpperCase(), now, now),
+      ]);
+      await dbAuditLog(db, 'auth.discord.register', uid, `Connected Discord ${discordUsername}`);
+      user = await dbUser(db, uid);
+    } else {
+      await db.prepare('UPDATE users SET discord_username=?,last_login_at=?,updated_at=?,role=? WHERE id=?')
+        .bind(discordUsername, now, now, isAdmin ? 'admin' : user.role, user.id).run();
+      await dbUpsertSession(db, user.id);
+      await dbAuditLog(db, 'auth.discord.login', user.id, `Connected Discord ${discordUsername}`);
+      user = await dbUser(db, user.id);
+    }
+    const license = await dbLicenseById(db, user.licenseKeyId);
+    const token = await createSessionToken(SESSION_SECRET, { userId: user.id, expiresAt: Date.now() + SESSION_TTL_MS });
+    return json(200, { user: publicUser(user, license ? license.keyPreview : null) }, { 'Set-Cookie': cookieHeader(token) });
+  }
+
   // ── Register ──────────────────────────────────────────────────────────────
   if (pathname === '/auth/register' && method === 'POST') {
     const body = await getBody();
@@ -337,8 +425,8 @@ export async function onRequest(context) {
     const licKey      = String(body.licenseKey || '').trim().toUpperCase();
     const discordUser = String(body.discordUsername || '').trim();
     const discordId   = String(body.discordId || '').trim();
-    if (!email || !password || password.length < 8 || !licKey || !discordUser)
-      return json(400, { error: 'Username, password (8+ chars), discord username, and license key are required' });
+    if (!email || !password || password.length < 8 || !licKey)
+      return json(400, { error: 'Username, password (8+ chars), and license key are required' });
     if (await dbUserByEmail(db, email)) return json(409, { error: 'Username is already registered' });
     const lHash   = await hashLicenseKey(licKey);
     const license = await dbLicenseByHash(db, lHash);

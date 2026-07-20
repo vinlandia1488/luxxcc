@@ -145,20 +145,20 @@ export default function Configs() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin border-2 border-white/10 border-t-[#c99a4b]" />
+        <div className="h-8 w-8 animate-spin border-2 border-white/10 border-t-[#5c82c4]" />
       </div>
     );
   }
 
   return (
     <div className="space-y-5">
-      <div className="flex w-fit gap-2 border border-white/10 bg-[#0b0b0d] p-1">
+      <div className="flex w-fit gap-2 border border-white/10 bg-[#0a0e1a] p-1">
         {["marketplace", "my", "dashboard"].map((tabId) => (
           <button
             key={tabId}
             onClick={() => setTab(tabId)}
             className={`px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] ${
-              tab === tabId ? "bg-[#131316] text-[#c99a4b]" : "text-[#8a8a90]"
+              tab === tabId ? "bg-[#10162a] text-[#5c82c4]" : "text-[#7a89a6]"
             }`}
           >
             {tabId === "marketplace" ? "Marketplace" : tabId === "my" ? "My Configs" : "Dashboard Config"}
@@ -169,15 +169,15 @@ export default function Configs() {
       <AnimatePresence mode="wait">
         {tab === "marketplace" ? (
           <motion.div key="marketplace" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-4">
-            <div className="border border-white/10 bg-[#0b0b0d] p-5">
+            <div className="border border-white/10 bg-[#0a0e1a] p-5">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#55555c]" />
+                <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4a5878]" />
                 <input
                   type="text"
                   placeholder="Search configs, sellers, or descriptions"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  className="w-full border border-white/10 bg-[#080809] py-3 pl-11 pr-4 text-sm text-white placeholder:text-[#4a4a50] focus:border-[#c99a4b] focus:outline-none"
+                  className="w-full border border-white/10 bg-[#070a14] py-3 pl-11 pr-4 text-sm text-white placeholder:text-[#3a4d7a] focus:border-[#5c82c4] focus:outline-none"
                 />
               </div>
               <div className="mt-4 flex gap-2 overflow-x-auto">
@@ -186,7 +186,7 @@ export default function Configs() {
                     key={tier}
                     onClick={() => setActiveTier(tier)}
                     className={`px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] ${
-                      activeTier === tier ? "border border-[#2c2c31] bg-[#131316] text-[#dcdce0]" : "border border-white/10 text-[#8a8a90]"
+                      activeTier === tier ? "border border-[#223052] bg-[#10162a] text-[#dcdce0]" : "border border-white/10 text-[#7a89a6]"
                     }`}
                   >
                     {tier}
@@ -213,17 +213,17 @@ export default function Configs() {
           </motion.div>
         ) : tab === "my" ? (
           <motion.div key="my" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-4">
-            <div className="flex items-center justify-between border border-white/10 bg-[#0b0b0d] p-5">
+            <div className="flex items-center justify-between border border-white/10 bg-[#0a0e1a] p-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6d6d73]">My Configs</p>
-                <p className="mt-2 text-sm text-[#9a9a9f]">Save, activate, publish, and price your presets here.</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6b7a99]">My Configs</p>
+                <p className="mt-2 text-sm text-[#8b9bb9]">Save, activate, publish, and price your presets here.</p>
               </div>
               <button
                 onClick={() => {
                   setEditingConfig(null);
                   setShowCreate(true);
                 }}
-                className="flex items-center gap-2 border border-[#2c2c31] bg-[#131316] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#dcdce0]"
+                className="flex items-center gap-2 border border-[#223052] bg-[#10162a] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#dcdce0]"
               >
                 <Plus size={14} />
                 New Config
@@ -235,7 +235,7 @@ export default function Configs() {
             ) : (
               <div className="space-y-3">
                 {myConfigs.map((config) => (
-                  <div key={config.id} className="border border-white/10 bg-[#0b0b0d] p-5">
+                  <div key={config.id} className="border border-white/10 bg-[#0a0e1a] p-5">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -245,7 +245,7 @@ export default function Configs() {
                           {config.isPublished && <Tag tone="blue">{config.visibility}</Tag>}
                           {Number(config.price) > 0 && <Tag tone="gold">${Number(config.price).toFixed(2)}</Tag>}
                         </div>
-                        <p className="mt-3 text-sm leading-6 text-[#9a9a9f]">{config.description || "No description yet."}</p>
+                        <p className="mt-3 text-sm leading-6 text-[#8b9bb9]">{config.description || "No description yet."}</p>
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {!config.isActive && (
@@ -273,15 +273,15 @@ export default function Configs() {
         ) : (
           <motion.div key="dashboard" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-4">
             {/* Header bar */}
-            <div className="flex items-center justify-between border border-white/10 bg-[#0b0b0d] p-5">
+            <div className="flex items-center justify-between border border-white/10 bg-[#0a0e1a] p-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6d6d73]">Dashboard Config</p>
-                <p className="mt-2 text-sm text-[#9a9a9f]">Edit the default panel config served to all connected scripts.</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6b7a99]">Dashboard Config</p>
+                <p className="mt-2 text-sm text-[#8b9bb9]">Edit the default panel config served to all connected scripts.</p>
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={resetDashboardFields}
-                  className="flex items-center gap-2 border border-white/10 bg-white/[0.03] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#cfcfd4]"
+                  className="flex items-center gap-2 border border-white/10 bg-white/[0.03] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ccd6ea]"
                 >
                   <RefreshCcw size={13} />
                   Revert
@@ -289,7 +289,7 @@ export default function Configs() {
                 <button
                   onClick={handleSaveDashboard}
                   disabled={dashboardSaving}
-                  className={`flex items-center gap-2 border border-[#2c2c31] bg-[#131316] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#dcdce0] ${dashboardSaving ? "pointer-events-none opacity-50" : ""}`}
+                  className={`flex items-center gap-2 border border-[#223052] bg-[#10162a] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#dcdce0] ${dashboardSaving ? "pointer-events-none opacity-50" : ""}`}
                 >
                   <Save size={13} />
                   {dashboardSaving ? "Saving..." : "Save"}
@@ -298,39 +298,39 @@ export default function Configs() {
             </div>
 
             {/* Meta fields */}
-            <div className="grid gap-4 border border-white/10 bg-[#0b0b0d] p-5 md:grid-cols-3">
+            <div className="grid gap-4 border border-white/10 bg-[#0a0e1a] p-5 md:grid-cols-3">
               <div>
-                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Title</label>
+                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">Title</label>
                 <input
                   value={dashboardTitle}
                   onChange={(e) => setDashboardTitle(e.target.value)}
-                  className="w-full border border-white/10 bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-[#4a4a50] focus:border-[#c99a4b] focus:outline-none"
+                  className="w-full border border-white/10 bg-[#070a14] px-4 py-3 text-sm text-white placeholder:text-[#3a4d7a] focus:border-[#5c82c4] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Tier</label>
+                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">Tier</label>
                 <select
                   value={dashboardTier}
                   onChange={(e) => setDashboardTier(e.target.value)}
-                  className="w-full border border-white/10 bg-[#080809] px-4 py-3 text-sm text-white focus:border-[#c99a4b] focus:outline-none"
+                  className="w-full border border-white/10 bg-[#070a14] px-4 py-3 text-sm text-white focus:border-[#5c82c4] focus:outline-none"
                 >
                   {CONFIG_TIERS.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
               <div>
-                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Description</label>
+                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">Description</label>
                 <input
                   value={dashboardDescription}
                   onChange={(e) => setDashboardDescription(e.target.value)}
-                  className="w-full border border-white/10 bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-[#4a4a50] focus:border-[#c99a4b] focus:outline-none"
+                  className="w-full border border-white/10 bg-[#070a14] px-4 py-3 text-sm text-white placeholder:text-[#3a4d7a] focus:border-[#5c82c4] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Lua editor */}
             <div className="border border-white/10 overflow-hidden">
-              <div className="border-b border-white/10 bg-[#0b0b0d] px-5 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Lua Content</p>
+              <div className="border-b border-white/10 bg-[#0a0e1a] px-5 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">Lua Content</p>
               </div>
               <div
                 style={{ height: "60vh", overflowY: "auto", overflowX: "auto" }}
@@ -342,15 +342,15 @@ export default function Configs() {
                   highlight={(code) => Prism.highlight(code, Prism.languages.lua, "lua")}
                   padding={24}
                   className="font-mono text-xs leading-[1.72]"
-                  style={{ backgroundColor: "#0b0b0d", fontFamily: '"Fira Code", "Fira Mono", monospace', minHeight: "100%" }}
+                  style={{ backgroundColor: "#0a0e1a", fontFamily: '"Fira Code", "Fira Mono", monospace', minHeight: "100%" }}
                   spellCheck={false}
                 />
               </div>
               <style>{`
                 .editor-scrollbar::-webkit-scrollbar { width: 10px; height: 10px; }
-                .editor-scrollbar::-webkit-scrollbar-track { background: #080809; }
-                .editor-scrollbar::-webkit-scrollbar-thumb { background: #26262b; }
-                .editor-scrollbar::-webkit-scrollbar-thumb:hover { background: #3a3a40; }
+                .editor-scrollbar::-webkit-scrollbar-track { background: #070a14; }
+                .editor-scrollbar::-webkit-scrollbar-thumb { background: #1b2740; }
+                .editor-scrollbar::-webkit-scrollbar-thumb:hover { background: #2c3d63; }
               `}</style>
             </div>
           </motion.div>
@@ -410,13 +410,13 @@ function ConfigFormDialog({ open, onClose, onSave, initial }) {
     });
   };
 
-  const inputClassName = "w-full border border-white/10 bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-[#4a4a50] focus:border-[#c99a4b] focus:outline-none";
+  const inputClassName = "w-full border border-white/10 bg-[#070a14] px-4 py-3 text-sm text-white placeholder:text-[#3a4d7a] focus:border-[#5c82c4] focus:outline-none";
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl border-white/10 bg-[#0b0b0d] rounded-none">
+      <DialogContent className="max-w-2xl border-white/10 bg-[#0a0e1a] rounded-none">
         <DialogHeader>
-          <DialogTitle className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c99a4b]">
+          <DialogTitle className="text-sm font-semibold uppercase tracking-[0.3em] text-[#5c82c4]">
             {initial ? "Edit Config" : "Create Config"}
           </DialogTitle>
         </DialogHeader>
@@ -429,7 +429,7 @@ function ConfigFormDialog({ open, onClose, onSave, initial }) {
           </div>
           <InputField label="Description" value={description} onChange={setDescription} className={inputClassName} />
           <div>
-            <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Lua Content</label>
+            <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">Lua Content</label>
             <textarea
               value={luaContent}
               onChange={(event) => setLuaContent(event.target.value)}
@@ -439,10 +439,10 @@ function ConfigFormDialog({ open, onClose, onSave, initial }) {
             />
           </div>
           <div className="flex gap-3">
-            <button type="button" onClick={onClose} className="flex-1 border border-white/10 px-4 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#9a9a9f]">
+            <button type="button" onClick={onClose} className="flex-1 border border-white/10 px-4 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#8b9bb9]">
               Cancel
             </button>
-            <button type="submit" className="flex-1 border border-[#2c2c31] bg-[#131316] px-4 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#dcdce0]">
+            <button type="submit" className="flex-1 border border-[#223052] bg-[#10162a] px-4 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#dcdce0]">
               {initial ? "Save Config" : "Create Config"}
             </button>
           </div>
@@ -455,7 +455,7 @@ function ConfigFormDialog({ open, onClose, onSave, initial }) {
 function InputField({ label, type = "text", value, onChange, className }) {
   return (
     <div>
-      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">{label}</label>
+      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">{label}</label>
       <input type={type} value={value} onChange={(event) => onChange(event.target.value)} className={className} required={label !== "Description"} />
     </div>
   );
@@ -464,7 +464,7 @@ function InputField({ label, type = "text", value, onChange, className }) {
 function SelectField({ label, value, onChange, options, className }) {
   return (
     <div>
-      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">{label}</label>
+      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">{label}</label>
       <select value={value} onChange={(event) => onChange(event.target.value)} className={className}>
         {options.map((option) => (
           <option key={option} value={option}>
@@ -478,9 +478,9 @@ function SelectField({ label, value, onChange, options, className }) {
 
 function Tag({ children, tone = "default" }) {
   const map = {
-    default: "border-white/10 text-[#c99a4b]",
-    blue: "border-[#2c2c31] text-[#c99a4b]",
-    green: "border-[#295948] text-[#8a9a7a]",
+    default: "border-white/10 text-[#5c82c4]",
+    blue: "border-[#223052] text-[#5c82c4]",
+    green: "border-[#295948] text-[#7a89a6]",
     gold: "border-[#635533] text-[#f0d48d]",
   };
 
@@ -491,7 +491,7 @@ function SmallAction({ icon: Icon, label, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-2 border border-white/10 bg-white/[0.03] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#cfcfd4]"
+      className="flex items-center gap-2 border border-white/10 bg-white/[0.03] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ccd6ea]"
     >
       <Icon size={13} />
       {label}
@@ -501,9 +501,9 @@ function SmallAction({ icon: Icon, label, onClick }) {
 
 function EmptyState({ title, description }) {
   return (
-    <div className="border border-white/10 bg-[#0b0b0d] px-6 py-12 text-center">
+    <div className="border border-white/10 bg-[#0a0e1a] px-6 py-12 text-center">
       <h3 className="text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-3 text-sm leading-6 text-[#9a9a9f]">{description}</p>
+      <p className="mt-3 text-sm leading-6 text-[#8b9bb9]">{description}</p>
     </div>
   );
 }

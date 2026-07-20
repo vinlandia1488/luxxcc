@@ -116,7 +116,7 @@ export default function AdminPanel() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#c99a4b]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#5c82c4]" />
       </div>
     );
   }
@@ -133,10 +133,10 @@ export default function AdminPanel() {
       <section className="cider-surface px-6 py-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#c99a4b]">Admin Panel</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#5c82c4]">Admin Panel</p>
             <h1 className="mt-3 text-3xl font-black uppercase tracking-[0.08em] text-white">Users, license keys, and listings from one place.</h1>
           </div>
-          <div className="flex w-full max-w-xl gap-3 border border-white/[0.06] bg-[#0b0b0d] p-3">
+          <div className="flex w-full max-w-xl gap-3 border border-white/[0.06] bg-[#0a0e1a] p-3">
             <input
               value={manualKey}
               onChange={(event) => setManualKey(event.target.value)}
@@ -156,7 +156,7 @@ export default function AdminPanel() {
         </div>
       </section>
 
-      <div className="flex w-fit gap-2 border border-white/[0.06] bg-[#0b0b0d] p-1">
+      <div className="flex w-fit gap-2 border border-white/[0.06] bg-[#0a0e1a] p-1">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -164,7 +164,7 @@ export default function AdminPanel() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] ${
-                activeTab === tab.id ? "bg-[#2c2c31] text-[#c99a4b]" : "text-[#8a8a90]"
+                activeTab === tab.id ? "bg-[#223052] text-[#5c82c4]" : "text-[#7a89a6]"
               }`}
             >
               <Icon size={14} />
@@ -210,7 +210,7 @@ export default function AdminPanel() {
                     await navigator.clipboard.writeText(key.keyPreview);
                     toast({ title: "Copied", description: `${key.keyPreview} copied.` });
                   }}
-                  className="inline-flex rounded-none border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#cfcfd4]"
+                  className="inline-flex rounded-none border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ccd6ea]"
                 >
                   <Copy size={12} />
                 </button>,
@@ -258,9 +258,9 @@ export default function AdminPanel() {
             <section className="cider-surface px-6 py-6">
               <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                 <div className="max-w-2xl">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#c99a4b]">Update Table</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#5c82c4]">Update Table</p>
                   <h2 className="mt-3 text-2xl font-black uppercase tracking-[0.06em] text-white">Default dashboard table</h2>
-                  <p className="mt-3 text-sm leading-7 text-[#9a9a9f]">
+                  <p className="mt-3 text-sm leading-7 text-[#8b9bb9]">
                     Update the shared Lua table the dashboard falls back to when no active user config is loaded.
                   </p>
                   <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -269,7 +269,7 @@ export default function AdminPanel() {
                     <Field label="Updated" value={overview.panelDefaults?.updatedAt ? new Date(overview.panelDefaults.updatedAt).toLocaleString() : "Never"} readOnly />
                   </div>
                   <div className="mt-4">
-                    <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">Description</label>
+                    <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">Description</label>
                     <input
                       value={defaultDescription}
                       onChange={(event) => setDefaultDescription(event.target.value)}
@@ -309,22 +309,22 @@ export default function AdminPanel() {
               {stats.map((card) => (
                 <div key={card.label} className="cider-surface px-5 py-5">
                   <p className="text-3xl font-black text-white">{card.value}</p>
-                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6d6d73]">{card.label}</p>
+                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6b7a99]">{card.label}</p>
                 </div>
               ))}
             </div>
 
             <div className="cider-surface px-5 py-5">
               <div className="flex items-center gap-3">
-                <Shield className="text-[#c99a4b]" size={18} />
+                <Shield className="text-[#5c82c4]" size={18} />
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white">Audit Log</p>
               </div>
               <div className="mt-4 space-y-3">
                 {overview.auditLogs.slice(0, 8).map((entry) => (
-                  <div key={entry.id} className="border border-white/[0.06] bg-[#0b0b0d] px-4 py-3">
+                  <div key={entry.id} className="border border-white/[0.06] bg-[#0a0e1a] px-4 py-3">
                     <p className="text-sm font-semibold text-white">{entry.action}</p>
-                    <p className="mt-1 text-sm text-[#9a9a9f]">{entry.details}</p>
-                    <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#6d6d73]">{new Date(entry.createdAt).toLocaleString()}</p>
+                    <p className="mt-1 text-sm text-[#8b9bb9]">{entry.details}</p>
+                    <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#6b7a99]">{new Date(entry.createdAt).toLocaleString()}</p>
                   </div>
                 ))}
               </div>
@@ -364,7 +364,7 @@ function UserDetailsModal({ user, license, session, configs, onClose }) {
         exit={{ opacity: 0, scale: 0.96 }}
         onClick={(event) => event.stopPropagation()}
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#c99a4b]">Account Details</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#5c82c4]">Account Details</p>
         <h2 className="mt-2 text-2xl font-black text-white">{user.displayName || "Unnamed"}</h2>
 
         <div className="mt-5 space-y-3 text-sm">
@@ -397,7 +397,7 @@ function UserDetailsModal({ user, license, session, configs, onClose }) {
 function DetailRow({ label, value }) {
   return (
     <div className="flex items-center justify-between border-b border-white/5 pb-2">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6d6d73]">{label}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6b7a99]">{label}</span>
       <span className="font-mono text-[#dcdce0]">{value}</span>
     </div>
   );
@@ -411,7 +411,7 @@ function DataTable({ headers, rows }) {
           <thead>
             <tr className="border-b border-white/10">
               {headers.map((header) => (
-                <th key={header} className="px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6d6d73]">
+                <th key={header} className="px-4 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6b7a99]">
                   {header}
                 </th>
               ))}
@@ -445,12 +445,12 @@ function ActionText({ children, onClick }) {
 function Field({ label, value, onChange, readOnly = false }) {
   return (
     <div>
-      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">{label}</label>
+      <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">{label}</label>
       <input
         value={value}
         onChange={onChange ? (event) => onChange(event.target.value) : undefined}
         readOnly={readOnly}
-        className={`cider-input ${readOnly ? "cursor-default text-[#9a9a9f]" : ""}`}
+        className={`cider-input ${readOnly ? "cursor-default text-[#8b9bb9]" : ""}`}
       />
     </div>
   );

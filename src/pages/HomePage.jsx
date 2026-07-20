@@ -155,7 +155,7 @@ function ConnectScriptModal({ hasValidGame, status, onRefresh, onClose }) {
         <div className="relative px-8 py-16 text-center sm:px-14 sm:py-20">
           {hasValidGame ? (
             <div className="mx-auto flex h-12 items-center justify-center">
-              <svg className="h-14 w-14 text-[#c99a4b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <svg className="h-14 w-14 text-[#5c82c4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -167,12 +167,12 @@ function ConnectScriptModal({ hasValidGame, status, onRefresh, onClose }) {
           </h2>
           <div className="mx-auto mt-6 flex max-w-[440px] items-center gap-4">
             <span className="h-px flex-1 bg-white/[0.07]" />
-            <p className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.32em] text-[#8a8a90]">
+            <p className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.32em] text-[#7a89a6]">
               {hasValidGame ? status.gameFound : "Waiting for game"}
             </p>
             <span className="h-px flex-1 bg-white/[0.07]" />
           </div>
-          <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-[#9a9a9f]">
+          <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-[#8b9bb9]">
             {hasValidGame
               ? `${status?.executor || "Unknown executor"} is online and the web panel is ready.`
               : "Run the CIDER script in-game with your license key to establish a connection."}
@@ -213,7 +213,7 @@ function ActionTile({
       </div>
       <div className="cider-divider mt-8 pt-7">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6d6d73]">Licensed Key</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#6b7a99]">Licensed Key</p>
           <div className="flex gap-2">
             <button onClick={onToggleKey} className="cider-icon-button">
               {showKey ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -223,7 +223,7 @@ function ActionTile({
             </button>
           </div>
         </div>
-        <div className="mt-4 border border-[#26262b] bg-[#080809] px-4 py-4 font-mono text-sm tracking-[0.32em] text-[#e6e6e6]">
+        <div className="mt-4 border border-[#1b2740] bg-[#070a14] px-4 py-4 font-mono text-sm tracking-[0.32em] text-[#e6ebf5]">
           {showKey ? licenseKey : "********"}
         </div>
       </div>
@@ -238,7 +238,7 @@ function SignalBars() {
       {[1, 2, 3, 4].map((_, index) => (
         <motion.span
           key={index}
-          className="w-2 bg-[#c99a4b]"
+          className="w-2 bg-[#5c82c4]"
           initial={{ height: 8, opacity: 0.3 }}
           animate={{
             height: [8, 20, 8],

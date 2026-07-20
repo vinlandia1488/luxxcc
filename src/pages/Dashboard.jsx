@@ -128,7 +128,7 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#c99a4b]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#5c82c4]" />
       </div>
     );
   }
@@ -151,7 +151,7 @@ export default function Dashboard() {
                 {dashboardTitle.toUpperCase()}
               </h1>
             </div>
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#c99a4b]">
+            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5c82c4]">
               Config loaded: {(displayedConfig?.tier || "No active config").toUpperCase()}
             </p>
           </div>
@@ -180,12 +180,12 @@ export default function Dashboard() {
             minHeight: "400px",
             overflowY: "auto",
             overflowX: "auto",
-            backgroundColor: "#0b0b0d",
+            backgroundColor: "#0a0e1a",
           }}
         >
           <div
             aria-hidden="true"
-            className="select-none border-r border-white/[0.06] text-right font-mono text-xs leading-[1.72] text-[#55555c]"
+            className="select-none border-r border-white/[0.06] text-right font-mono text-xs leading-[1.72] text-[#4a5878]"
             style={{
               paddingTop: 24,
               paddingBottom: 24,
@@ -205,7 +205,7 @@ export default function Dashboard() {
             padding={24}
             className="flex-1 font-mono text-xs leading-[1.72]"
             style={{
-              backgroundColor: "#0b0b0d",
+              backgroundColor: "#0a0e1a",
               fontFamily: '"Fira Code", "Fira Mono", monospace',
               overflow: "visible",
             }}
@@ -218,14 +218,14 @@ export default function Dashboard() {
             height: 12px;
           }
           .editor-scrollbar::-webkit-scrollbar-track {
-            background: #080809;
+            background: #070a14;
           }
           .editor-scrollbar::-webkit-scrollbar-thumb {
-            background: #26262b;
+            background: #1b2740;
             border-radius: 6px;
           }
           .editor-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #3a3a40;
+            background: #2c3d63;
           }
         `}</style>
       </motion.section>

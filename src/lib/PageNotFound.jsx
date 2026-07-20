@@ -19,30 +19,30 @@ export default function PageNotFound() {
   });
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[linear-gradient(180deg,_#050506_0%,_#050506_100%)]">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-[linear-gradient(180deg,_#05070e_0%,_#05070e_100%)]">
       <div className="max-w-md w-full">
         <div className="text-center space-y-6">
           <div className="space-y-2">
-            <h1 className="text-7xl font-light text-[#2c2c31]">404</h1>
+            <h1 className="text-7xl font-light text-[#223052]">404</h1>
             <div className="h-0.5 w-16 bg-white/10 mx-auto"></div>
           </div>
 
           <div className="space-y-3">
             <h2 className="text-2xl font-medium text-white">Page Not Found</h2>
-            <p className="text-[#9a9a9f] leading-relaxed">
+            <p className="text-[#8b9bb9] leading-relaxed">
               The page <span className="font-medium text-white">"{pageName}"</span> could not be found in this application.
             </p>
           </div>
 
           {isFetched && authData.isAuthenticated && authData.user?.role === "admin" && (
-            <div className="mt-8 rounded-none border border-white/10 bg-[#0b0b0d] p-4">
+            <div className="mt-8 rounded-none border border-white/10 bg-[#0a0e1a] p-4">
               <div className="flex items-start space-x-3">
-                <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#131316]">
-                  <div className="h-2 w-2 rounded-full bg-[#c99a4b]"></div>
+                <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#10162a]">
+                  <div className="h-2 w-2 rounded-full bg-[#5c82c4]"></div>
                 </div>
                 <div className="text-left space-y-1">
                   <p className="text-sm font-medium text-white">Admin Note</p>
-                  <p className="text-sm text-[#9a9a9f] leading-relaxed">
+                  <p className="text-sm text-[#8b9bb9] leading-relaxed">
                     This route is not wired yet. Add it to the Cider router when you implement the next panel.
                   </p>
                 </div>
@@ -55,7 +55,7 @@ export default function PageNotFound() {
               onClick={() => {
                 window.location.href = "/";
               }}
-              className="inline-flex items-center rounded-none border border-[#2c2c31] bg-[#131316] px-4 py-2 text-sm font-medium text-[#dcdce0] transition-colors duration-200 hover:bg-[#1a1a1e]"
+              className="inline-flex items-center rounded-none border border-[#223052] bg-[#10162a] px-4 py-2 text-sm font-medium text-[#dcdce0] transition-colors duration-200 hover:bg-[#141d33]"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

@@ -36,9 +36,9 @@ export default function LuaHighlighter({ code, maxHeight = "500px", minHeight = 
             {lines.map((line) => (
               <tr key={line.lineNum} className="hover:bg-white/[0.01]">
                 <td
-                  className="select-none border-r border-white/[0.05] bg-[#0b0b0d] pl-4 pr-5 text-right font-mono text-xs"
+                  className="select-none border-r border-white/[0.05] bg-[#0a0e1a] pl-4 pr-5 text-right font-mono text-xs"
                   style={{
-                    color: "#55555c",
+                    color: "#4a5878",
                     width: "70px",
                     minWidth: "70px",
                     lineHeight: "1.72",
@@ -47,9 +47,9 @@ export default function LuaHighlighter({ code, maxHeight = "500px", minHeight = 
                   {line.lineNum}
                 </td>
                 <td
-                  className="whitespace-pre bg-[#0b0b0d] pl-5 pr-6 font-mono text-xs"
+                  className="whitespace-pre bg-[#0a0e1a] pl-5 pr-6 font-mono text-xs"
                   style={{
-                    color: "#b4b4ba",
+                    color: "#aab8d4",
                     lineHeight: "1.72",
                   }}
                   dangerouslySetInnerHTML={{ __html: line.html }}

@@ -22,7 +22,7 @@ const ToastViewport = React.forwardRef(({ ...props }, ref) => (
 ToastViewport.displayName = "ToastViewport";
 
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-none border border-white/10 bg-[#0b0b0d] p-4 pr-9 shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
+  "group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-none border border-white/10 bg-[#0a0e1a] p-4 pr-9 shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
   {
     variants: {
       variant: {
@@ -51,7 +51,7 @@ const ToastIcon = React.forwardRef(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      "flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-[#131316]/15 text-[#c99a4b] group-[.destructive]:bg-red-500/15 group-[.destructive]:text-red-400",
+      "flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-[#10162a]/15 text-[#5c82c4] group-[.destructive]:bg-red-500/15 group-[.destructive]:text-red-400",
       className
     )}
     {...props}
@@ -77,7 +77,7 @@ const ToastClose = React.forwardRef(({ className, ...props }, ref) => (
   <button
     ref={ref}
     className={cn(
-      "absolute right-3 top-3 rounded-none p-0.5 text-[#6d6d73] opacity-70 transition-opacity hover:text-white hover:opacity-100 focus:opacity-100 focus:outline-none",
+      "absolute right-3 top-3 rounded-none p-0.5 text-[#6b7a99] opacity-70 transition-opacity hover:text-white hover:opacity-100 focus:opacity-100 focus:outline-none",
       className
     )}
     toast-close=""
@@ -91,7 +91,7 @@ ToastClose.displayName = "ToastClose";
 const ToastLabel = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6d6d73]", className)}
+    className={cn("text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6b7a99]", className)}
     {...props}
   />
 ));
@@ -109,7 +109,7 @@ ToastTitle.displayName = "ToastTitle";
 const ToastDescription = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-sm leading-5 text-[#9a9a9f]", className)}
+    className={cn("text-sm leading-5 text-[#8b9bb9]", className)}
     {...props}
   />
 ));

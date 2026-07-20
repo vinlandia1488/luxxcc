@@ -93,13 +93,13 @@ export function AuthProvider({ children }) {
       setIsAuthenticated(false);
       setAuthChecked(true);
       if (shouldRedirect) {
-        navigate("/login", { replace: true });
+        navigate("/connect", { replace: true });
       }
     }
   }, [navigate]);
 
   const navigateToLogin = useCallback(() => {
-    navigate("/login", { replace: true });
+    navigate("/connect", { replace: true });
   }, [navigate]);
 
   return (

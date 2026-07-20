@@ -88,8 +88,8 @@ export default function AppLayout() {
           <div className="cider-surface overflow-hidden">
             <div className="flex min-h-[78px] items-center justify-between gap-4 px-5 sm:px-6">
               <Link to="/" className="inline-flex items-baseline gap-0.5">
-                <span className="font-mono text-[1.7rem] font-bold lowercase tracking-[-0.04em] text-[#e6e6e6]">cider</span>
-                <span className="font-mono text-[1.7rem] font-bold lowercase tracking-[-0.04em] text-[#c99a4b]">.wtf</span>
+                <span className="font-mono text-[1.7rem] font-bold lowercase tracking-[-0.04em] text-[#e6ebf5]">cider</span>
+                <span className="font-mono text-[1.7rem] font-bold lowercase tracking-[-0.04em] text-[#5c82c4]">.wtf</span>
               </Link>
               <a
                 href="https://discord.gg"
@@ -130,7 +130,7 @@ export default function AppLayout() {
                 <div className="flex items-center gap-2">
                   <button onClick={openNotifications} className="cider-icon-button relative" title="Notifications">
                     <Bell size={15} />
-                    {hasUnreadNotifications ? <span className="absolute right-2 top-2 h-1.5 w-1.5 bg-[#c99a4b]" /> : null}
+                    {hasUnreadNotifications ? <span className="absolute right-2 top-2 h-1.5 w-1.5 bg-[#5c82c4]" /> : null}
                   </button>
                   <button onClick={openSettings} className="cider-icon-button" title="Settings">
                     <Settings size={15} />
@@ -177,11 +177,11 @@ export default function AppLayout() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 28 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed right-4 top-4 z-50 h-[calc(100vh-2rem)] w-[min(420px,calc(100vw-2rem))] border border-white/[0.08] bg-[#0b0b0d]/98 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
+              className="fixed right-4 top-4 z-50 h-[calc(100vh-2rem)] w-[min(420px,calc(100vw-2rem))] border border-white/[0.08] bg-[#0a0e1a]/98 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
             >
               <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6d6d73]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6b7a99]">
                     {activePanel === "notifications" ? "Notifications" : "Settings"}
                   </p>
                   <h2 className="mt-2 text-xl font-black uppercase tracking-[0.04em] text-white">
@@ -196,10 +196,10 @@ export default function AppLayout() {
               {activePanel === "notifications" ? (
                 <div className="space-y-3 px-5 py-5">
                   {notificationItems.map((item) => (
-                    <div key={item.title} className="border border-white/[0.06] bg-[#0b0b0d] px-4 py-4">
+                    <div key={item.title} className="border border-white/[0.06] bg-[#0a0e1a] px-4 py-4">
                       <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="mt-2 text-sm text-[#9a9a9f]">{item.detail}</p>
-                      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6d6d73]">{item.meta}</p>
+                      <p className="mt-2 text-sm text-[#8b9bb9]">{item.detail}</p>
+                      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b7a99]">{item.meta}</p>
                     </div>
                   ))}
 
@@ -212,14 +212,14 @@ export default function AppLayout() {
                 </div>
               ) : (
                 <div className="space-y-5 px-5 py-5">
-                  <div className="border border-white/[0.06] bg-[#0b0b0d] px-4 py-4">
+                  <div className="border border-white/[0.06] bg-[#0a0e1a] px-4 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center border border-[#26262b] bg-[#111114] text-[#c99a4b]">
+                      <div className="flex h-10 w-10 items-center justify-center border border-[#1b2740] bg-[#0e1424] text-[#5c82c4]">
                         <User2 size={16} />
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-white">{user?.displayName || "CIDER User"}</p>
-                        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6d6d73]">
+                        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b7a99]">
                           {user?.email || "username"}
                         </p>
                       </div>
@@ -260,10 +260,10 @@ export default function AppLayout() {
 
 function SettingsRow({ label, value, detail }) {
   return (
-    <div className="border border-white/[0.06] bg-[#0b0b0d] px-4 py-4">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6d6d73]">{label}</p>
+    <div className="border border-white/[0.06] bg-[#0a0e1a] px-4 py-4">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b7a99]">{label}</p>
       <p className="mt-2 text-sm font-semibold text-white">{value}</p>
-      <p className="mt-2 text-sm text-[#9a9a9f]">{detail}</p>
+      <p className="mt-2 text-sm text-[#8b9bb9]">{detail}</p>
     </div>
   );
 }

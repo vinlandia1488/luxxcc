@@ -27,6 +27,48 @@ import {
 const SESSION_SECRET = process.env.CIDER_SESSION_SECRET || "cider-dev-session-secret";
 const SCRIPT_POLL_WINDOW_MS = 10000;
 
+// Discord user IDs listed here are always allowed and treated as admins.
+const ADMIN_DISCORD_IDS = ["1522223420656320655"];
+// Raw GitHub URL returning a JSON array of allowed Discord user IDs, e.g.
+// https://raw.githubusercontent.com/<owner>/<repo>/main/whitelist.json
+const WHITELIST_URL = process.env.CIDER_WHITELIST_URL || "";
+
+async function fetchWhitelistIds() {
+  if (!WHITELIST_URL) return [];
+  try {
+    const resp = await fetch(WHITELIST_URL, { headers: { "Cache-Control": "no-cache" } });
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const list = Array.isArray(data) ? data : Array.isArray(data?.whitelist) ? data.whitelist : [];
+    return list.map((entry) => String(typeof entry === "object" && entry ? entry.id ?? entry.discordId ?? "" : entry).trim()).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+async function exchangeDiscordCode(code, redirectUri) {
+  const tokenResp = await fetch("https://discord.com/api/oauth2/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: "1523261220017279046",
+      client_secret: process.env.DISCORD_CLIENT_SECRET || "l0E0niNk-7Tr01mo7x3HEun0dTe7g5RO",
+      grant_type: "authorization_code",
+      code,
+      redirect_uri: redirectUri,
+    }),
+  });
+  const tokenData = await tokenResp.json();
+  if (!tokenData.access_token) return { error: "Discord token exchange failed" };
+  const userResp = await fetch("https://discord.com/api/users/@me", {
+    headers: { Authorization: `Bearer ${tokenData.access_token}` },
+  });
+  const userData = await userResp.json();
+  if (!userData.id) return { error: "Failed to fetch Discord profile" };
+  const discordUsername = userData.username + (userData.discriminator && userData.discriminator !== "0" ? `#${userData.discriminator}` : "");
+  return { discordId: String(userData.id), discordUsername };
+}
+
 function json(res, status, payload, headers = {}) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -229,6 +271,96 @@ export function ciderApiPlugin() {
           }
         }
 
+        if (pathname === "/auth/discord/login" && req.method === "POST") {
+          const body = await readBody(req);
+          const code = String(body.code || "");
+          const redirectUri = String(body.redirectUri || "");
+          if (!code || !redirectUri) {
+            return json(res, 400, { error: "Code and redirectUri are required" });
+          }
+
+          let profile;
+          try {
+            profile = await exchangeDiscordCode(code, redirectUri);
+          } catch (e) {
+            return json(res, 500, { error: "Discord exchange failed: " + e.message });
+          }
+          if (profile.error) {
+            return json(res, 400, { error: profile.error });
+          }
+
+          const { discordId, discordUsername } = profile;
+          const isAdmin = ADMIN_DISCORD_IDS.includes(discordId);
+          let whitelisted = isAdmin;
+          if (!whitelisted) {
+            const ids = await fetchWhitelistIds();
+            whitelisted = ids.includes(discordId);
+          }
+
+          if (!whitelisted) {
+            return json(res, 403, {
+              error: "You are not whitelisted.",
+              code: "not_whitelisted",
+              discordUsername,
+              discordId,
+            });
+          }
+
+          let token = null;
+          updateState((state) => {
+            let user = state.users.find((item) => item.discordId === discordId);
+            const now = new Date().toISOString();
+            if (!user) {
+              const rawKey = `CIDER-${randomId(4).toUpperCase()}`;
+              const license = {
+                id: randomId(),
+                keyPreview: rawKey,
+                keyHash: hashLicenseKey(rawKey),
+                status: "used",
+                createdAt: now,
+                updatedAt: now,
+                createdBy: "discord",
+                note: `Auto-issued for Discord ${discordUsername}`,
+                claimedByUserId: null,
+                claimedAt: now,
+                expiresAt: null,
+              };
+              state.licenseKeys.unshift(license);
+              user = {
+                id: randomId(),
+                email: `discord_${discordId}`,
+                passwordHash: "",
+                displayName: discordUsername || `Discord ${discordId}`,
+                discordUsername,
+                discordId,
+                role: isAdmin ? "admin" : "user",
+                isBanned: false,
+                licenseKeyId: license.id,
+                createdAt: now,
+                updatedAt: now,
+                lastLoginAt: now,
+              };
+              license.claimedByUserId = user.id;
+              state.users.push(user);
+              resolveScriptSession(state, user.id);
+              addAuditLog(state, "auth.discord.register", user.id, `Connected Discord ${discordUsername}`);
+            } else {
+              user.discordUsername = discordUsername;
+              user.lastLoginAt = now;
+              user.updatedAt = now;
+              if (isAdmin) user.role = "admin";
+              resolveScriptSession(state, user.id);
+              addAuditLog(state, "auth.discord.login", user.id, `Connected Discord ${discordUsername}`);
+            }
+            token = createSessionToken(SESSION_SECRET, createSessionPayload(user.id));
+            return state;
+          });
+
+          const state = readState();
+          const user = state.users.find((item) => item.discordId === discordId);
+          return json(res, 200, { user: publicUser(user, state.licenseKeys) }, { "Set-Cookie": cookieHeader(token) });
+        }
+
         if (pathname === "/auth/register" && req.method === "POST") {
           const body = await readBody(req);
           const email = normalizeEmail(body.username || body.email || body.displayName);
@@ -236,8 +368,8 @@ export function ciderApiPlugin() {
           const displayName = String(body.displayName || body.username || "").trim() || email;
           const licenseKey = String(body.licenseKey || "").trim().toUpperCase();
           const discordUsername = String(body.discordUsername || "").trim();
-          if (!email || !password || password.length < 8 || !licenseKey || !discordUsername) {
-            return json(res, 400, { error: "Username, password, discord username, and license key are required" });
+          if (!email || !password || password.length < 8 || !licenseKey) {
+            return json(res, 400, { error: "Username, password (8+ chars), and license key are required" });
           }
 
           let responsePayload = null;

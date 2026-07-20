@@ -4,8 +4,8 @@ import { useAuth } from "@/lib/AuthContext";
 import UserNotRegisteredError from "@/components/UserNotRegisteredError";
 
 const DefaultFallback = () => (
-  <div className="fixed inset-0 flex items-center justify-center bg-[linear-gradient(180deg,_#050506_0%,_#050506_100%)]">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#c99a4b]"></div>
+  <div className="fixed inset-0 flex items-center justify-center bg-[linear-gradient(180deg,_#05070e_0%,_#05070e_100%)]">
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#5c82c4]"></div>
   </div>
 );
 
